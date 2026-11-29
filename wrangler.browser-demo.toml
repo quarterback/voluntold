@@ -1,4 +1,4 @@
-# The demo at demo.manyarms.app (and the older volleydemo.vloora.com): static files only. The app's routes run
+# The demo at demo.zeroback.app (and the older demo.manyarms.app and volleydemo.vloora.com): static files only. The app's routes run
 # in the visitor's browser over SQLite (src/browser/main.ts), so there is no
 # worker code, database or secret here. Deploy with scripts/deploy-demo.sh.
 #
@@ -10,6 +10,7 @@ compatibility_date = "2026-08-15"
 workers_dev = true
 # Keep the old address so shared links still work.
 routes = [
+  { pattern = "demo.zeroback.app", custom_domain = true },
   { pattern = "demo.manyarms.app", custom_domain = true },
   { pattern = "volleydemo.vloora.com", custom_domain = true },
 ]

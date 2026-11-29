@@ -7,7 +7,7 @@ import { FONT_DISPLAY } from '../theme';
 import { BROWSER_DEMO } from '../demoMode';
 import { BRAND } from '../../shared/brand';
 
-// Landing pages for search and ads: people comparing ManyArms with a tool
+// Landing pages for search and ads: people comparing Zeroback with a tool
 // they pay for. The home page doesn't link here, so it stays free of
 // competitor names. Claims about each competitor come from its own website.
 

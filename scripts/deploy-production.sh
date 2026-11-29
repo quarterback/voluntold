@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy ManyArms to manyarms.app. See docs/launch/deploy.md first.
+# Deploy Zeroback to zeroback.app. See docs/launch/deploy.md first.
 #
 # Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in the environment. The
 # secrets APP_SECRET, RESEND_API_KEY, EMAIL_FROM and ADMIN_EMAILS are set once with
@@ -20,4 +20,4 @@ fi
 npm run build
 npx wrangler d1 migrations apply manyarms --remote --env production
 npx wrangler deploy --env production
-echo "Deployed to https://manyarms.app"
+echo "Deployed to https://zeroback.app"

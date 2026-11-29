@@ -13,7 +13,7 @@ export function DemoIntro() {
   return (
     <Box sx={{ mb: 5 }}>
       <Typography variant="h1" component="h1" sx={{ mb: 1.5 }}>{`Try ${BRAND.name} with sample data`}</Typography>
-      <Typography sx={{ mb: 2, fontSize: '1.0625rem' }}>{`${BRAND.name} is free membership and volunteer management software. This demo shows every feature on a sample organization.`}</Typography>
+      <Typography sx={{ mb: 2, fontSize: '1.0625rem' }}>{`${BRAND.name} is free software that helps organizations find the work, mobilize their people on short notice and keep their records in one place. This demo shows every feature on a sample organization.`}</Typography>
       <Box component="ol" sx={{ pl: 2.5, m: 0, mb: 2, '& li': { mb: 0.75 } }}>
         {steps.map((s) => <Typography key={s} component="li">{s}</Typography>)}
       </Box>
