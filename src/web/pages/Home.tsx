@@ -67,7 +67,7 @@ export function Home() {
                 {!BROWSER_DEMO && <Button variant="contained" size="large" onClick={enter} sx={lime}>{enterLabel}</Button>}
                 <Button variant={BROWSER_DEMO ? 'contained' : 'outlined'} size="large" onClick={demo} sx={BROWSER_DEMO ? lime : outlineOnInk}>Try the demo</Button>
               </Stack>
-              {!BROWSER_DEMO && <Typography sx={{ color: vt.onInk2, mt: 2, fontSize: '0.9375rem' }}>Free for every organization. Unlimited people.</Typography>}
+              {!BROWSER_DEMO && <Typography sx={{ color: vt.onInk2, mt: 2, fontSize: '0.9375rem' }}>It's free for any organization, with no limit on people.</Typography>}
             </Box>
             <Box sx={{ display: 'flex', justifyContent: { xs: 'center', md: 'flex-end' } }}>
               <Box sx={{ width: { xs: 280, md: 340 }, borderRadius: '28px', overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,0.45)', transform: { md: 'rotate(3deg)' }, border: `6px solid ${vt.lime}` }}>
@@ -84,13 +84,9 @@ export function Home() {
         </Box>
 
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '5fr 6fr' }, gap: { xs: 3, md: 8 }, mb: gap }}>
-          <Typography component="h2" sx={{ ...h2, mb: 0 }}>A big list means little if the same few people do everything.</Typography>
+          <Typography component="h2" sx={{ ...h2, mb: 0 }}>Most groups run on a spreadsheet and a group chat.</Typography>
           <Box sx={{ pt: { md: 1 } }}>
-            {[
-              'Most groups keep their people in a spreadsheet and their asks in a group chat.',
-              'The reliable few get asked again, and everyone else waits to be asked.',
-              `${BRAND.name} asks the right people for each job and spreads the work across your list.`,
-            ].map((t) => <Typography key={t} sx={{ ...body, color: vt.text2, mb: 1.5 }}>{t}</Typography>)}
+            <Typography sx={{ ...body, color: vt.text2 }}>The same few people end up doing everything, because nobody has time to figure out what everyone else could do.</Typography>
           </Box>
         </Box>
 
@@ -129,22 +125,22 @@ export function Home() {
 const PILLARS = [
   {
     title: 'Find the work',
-    lines: ['Start from what you need to run, like a Saturday delivery or a fall food drive.', `${BRAND.name} breaks it into the assignments it can't happen without and shows where you have nobody.`],
+    lines: [`Start with the event you're running, like a Saturday delivery. ${BRAND.name} lists the jobs it takes, who could do each one and where you have nobody yet.`],
     img: '/screens/need-detail.png', alt: 'The Saturday delivery need: two assignments ready, three gaps and 20 eligible people, with a driver shift that has no match',
   },
   {
     title: 'Mobilize people on short notice',
-    lines: ['Pick a task and see everyone who fits, sorted and ready to ask.', 'Each person gets a private link in the email or text you already use, and answers with Accept or Decline from their phone.'],
+    lines: [`When you need people this week, pick a task and ${BRAND.name} shows everyone who fits. Each person gets a private link and answers from their phone.`],
     img: '/screens/ask.png', alt: 'Asking people for a driver shift: four who fit, never asked first, and a list of who is not eligible and why',
   },
   {
     title: 'Hours, dues and records in one place',
-    lines: ['Hours count themselves when a shift is over.', 'Dues, renewals and the details you keep in spreadsheets live with each person, with a report of who is due.'],
+    lines: [`${BRAND.name} logs hours when a shift ends. Dues, renewals and the other details you now keep in spreadsheets sit on each person's record, and a report shows who owes dues.`],
     img: '/screens/roster.png', alt: "The people list for a coaches association, with each member's category",
   },
   {
     title: 'Keep everything when leadership turns over',
-    lines: ['New officers find the notes, open work and history the last ones left.', 'Export your people and tasks whenever you want.'],
+    lines: ['When officers change, the new ones get the notes, open work and history the last ones left. You can export all of it at any time.'],
     img: '/screens/roles.png', alt: 'The Roles screen, with who holds each position and when their term ends',
   },
 ];

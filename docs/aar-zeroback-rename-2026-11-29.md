@@ -27,7 +27,8 @@
     - Replaced the hero's wait lineup with the volunteer's phone page.
     - Changed the description to "Free software that helps organizations find the work, mobilize their people on short notice and keep their records in one place," in `brand.ts` and on the demo intro.
     - Took two new screens from the demo for the first two sections: `public/screens/need-detail.png` and `public/screens/ask.png`.
-9. Ran `npm run check`: typecheck, both builds and all 80 tests pass. Ran `npm run check:docs`: Prosekeep finds nothing in the docs or the interface copy, and every ClosedTab record scores 6 of 6. It still exits with an error because of 23 guide stops in `src/web/pages/Guide.tsx` that run past its 20 word limit; this run didn't touch that file.
+9. The owner then sent the link to the humanizer standard (github.com/blader/humanizer). The agent ran every line on the page through its patterns: it turned the hero's fragments into a sentence, replaced the problem section's saying and its three lines with one plain claim, and rewrote the four sections' lines to drop pairs and fragments.
+10. Ran `npm run check`: typecheck, both builds and all 80 tests pass. Ran `npm run check:docs`: Prosekeep finds nothing in the docs or the interface copy, and every ClosedTab record scores 6 of 6. It still exits with an error because of 23 guide stops in `src/web/pages/Guide.tsx` that run past its 20 word limit; this run didn't touch that file.
 
 **What it produced or changed:** the files above and this record.
 **Where actual behavior differed from the instruction:** the domain stays manyarms.app, because the owner hasn't named a new one.
