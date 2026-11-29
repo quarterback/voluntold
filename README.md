@@ -58,7 +58,7 @@ npx wrangler dev                      # http://localhost:8787
 
 Sign in with any email. In dev mode the code shows on the screen. "Try the demo" opens the sample organizations and the guide. You can also import `samples/volunteers.csv`, or the made-up exports from other tools in `samples/exports/`.
 
-To run the browser demo, the one at volleydemo.vloora.com (moving to demo.manyarms.app), use `npm run dev:demo`. It needs no database or worker.
+To run the browser demo, the one at volleydemo.vloora.com (moving to demo.zeroback.app), use `npm run dev:demo`. It needs no database or worker.
 
 ## Check it
 

@@ -11,13 +11,14 @@ On November 28 the owner decided to drop ManyArms because it is too close to Man
 ## Decision
 
 - **Owner:** the product is Zeroback.
-- **Agent:** the tagline is "Everyone gets the ball." A zero back formation empties the backfield so every player is an eligible receiver, which matches asking everyone on the list, starting with whoever has waited longest.
+- **Owner:** the tagline is "Activate your members," from the owner's own example. The line under it says what the tool does: "Zeroback is free software that helps organizations find the work, mobilize their people on short notice and keep their records in one place." A first tagline, "Everyone gets the ball," was dropped on November 29 after the owner said it was sports language that means nothing to people.
 - **Agent:** the description is "Free software that gets every volunteer and member into real work, starting with whoever has waited longest."
 - **Agent:** the wordmark is drawn from PP Object Sans Heavy, already in `public/fonts`, with -0.02em tracking. The favicon is the Z, lime on ink.
 - **Agent:** the product page leads with activation: the hero shows who gets asked next, and "How it works" adds a step for first tasks. The roster and roles features stay, after the volunteer's phone page.
-- **Agent:** the domain stays manyarms.app in `brand.ts`, `wrangler.toml`, the deploy scripts and the social tags until the owner moves the product to a new domain.
+- **Owner:** bought zeroback.app on November 29, 2026.
+- **Agent:** zeroback.app is the product and demo.zeroback.app the demo. manyarms.app and demo.manyarms.app stay routed so old links work. The D1 database keeps the name manyarms.
 
 ## Consequences
 
-- When the owner picks a domain, update `BRAND.domain`, the routes in `wrangler.toml` and `wrangler.browser-demo.toml`, the deploy scripts, the absolute URLs in `index.html`, and the README, then regenerate `public/og.png` from `scripts/og-card.html`.
+- The owner verifies zeroback.app as a sending domain in Resend and sets `EMAIL_FROM` to an address on it.
 - A trademark search should happen before launch spending.

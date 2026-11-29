@@ -49,11 +49,16 @@ DEV_MODE = "1"
 APP_URL = "https://voluntold-demo.square-dawn-9932.workers.dev"
 ATPROTO_TASK_NSID = ""
 
-# The real product at manyarms.app: sign-up, accounts and email. Deploy with
-# scripts/deploy-production.sh, following docs/launch/deploy.md. manyarms.app
-# must be on the same Cloudflare account before the first deploy.
+# The real product at zeroback.app: sign-up, accounts and email. Deploy with
+# scripts/deploy-production.sh, following docs/launch/deploy.md. zeroback.app
+# must be on the same Cloudflare account before the first deploy. manyarms.app,
+# the old name, stays routed so shared links keep working. The database keeps
+# its original name, manyarms.
 [env.production]
-routes = [{ pattern = "manyarms.app", custom_domain = true }]
+routes = [
+  { pattern = "zeroback.app", custom_domain = true },
+  { pattern = "manyarms.app", custom_domain = true },
+]
 
 [env.production.triggers]
 crons = ["*/15 * * * *"]
@@ -66,7 +71,7 @@ migrations_dir = "migrations"
 
 [env.production.vars]
 DEV_MODE = "0"
-APP_URL = "https://manyarms.app"
+APP_URL = "https://zeroback.app"
 ATPROTO_TASK_NSID = ""
 # ADMIN_EMAILS, the people who approve new organizations, is a secret here so
 # no personal address is committed: npx wrangler secret put ADMIN_EMAILS --env production

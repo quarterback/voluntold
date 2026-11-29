@@ -56,12 +56,12 @@ export function Home() {
         <Container maxWidth="lg" sx={{ pt: { xs: 7, md: 12 }, pb: { xs: 22, md: 34 } }}>
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '3fr 2fr' }, gap: { xs: 7, md: 8 }, alignItems: 'end' }}>
             <Box>
-              <Typography component="h1" sx={{ ...display, fontSize: { xs: '2.9rem', sm: '4.75rem', md: '5.5rem', lg: '6.25rem' }, letterSpacing: '-0.045em', lineHeight: 0.88, mb: 4, whiteSpace: 'nowrap' }}>
-                Everyone gets<Box component="br" />
-                <Box component="em" sx={{ fontStyle: 'italic', color: vt.lime }}>the ball.</Box>
+              <Typography component="h1" sx={{ ...display, fontSize: { xs: '3.25rem', sm: '4.75rem', md: '5.75rem', lg: '6.5rem' }, letterSpacing: '-0.045em', lineHeight: 0.88, mb: 4, whiteSpace: 'nowrap' }}>
+                Activate<Box component="br" />
+                <Box component="em" sx={{ fontStyle: 'italic', color: vt.lime }}>your members.</Box>
               </Typography>
               <Typography sx={{ ...body, fontSize: { xs: '1.125rem', md: '1.375rem' }, color: vt.onInk, maxWidth: 560, mb: 4 }}>
-                {`${BRAND.name} is ${BRAND.description[0].toLowerCase()}${BRAND.description.slice(1)}`}
+                {`${BRAND.name} is free software that helps organizations find the work, mobilize their people on short notice and keep their records in one place.`}
               </Typography>
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
                 {!BROWSER_DEMO && <Button variant="contained" size="large" onClick={enter} sx={lime}>{enterLabel}</Button>}
