@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ManyArms">
-  <title>ManyArms</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Zeroback">
+  <title>Zeroback</title>
   <rect width="512" height="512" rx="104" fill="#14112B"/>
-  <path transform="translate(116.08 410.22) scale(0.44)" fill="#C6F432" d="M285 -191C292 -177 303 -171 319 -171C335 -171 345 -178 352 -192L446 -398V-31C446 -11 456 -1 476 -1H556C576 -1 586 -11 586 -31V-671C586 -691 576 -701 556 -701H476C456 -701 441 -692 433 -674L318 -423L203 -673C195 -691 180 -700 160 -700H80C60 -700 50 -690 50 -670V-30C50 -10 60 0 80 0H160C180 0 190 -10 190 -30V-397Z"/>
+  <path transform="translate(104.20 420.68) scale(0.46)" fill="#C6F432" d="M624 0H36V-111L340 -540V-550H39V-716H614V-605L319 -176V-166H624Z"/>
 </svg>

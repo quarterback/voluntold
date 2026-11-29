@@ -3,9 +3,9 @@
 // favicon, then rebuild. index.html reads these at build time (vite.config.ts).
 
 export const BRAND = {
-  name: 'ManyArms',
+  name: 'Zeroback',
   domain: 'manyarms.app',
-  tagline: 'Put your membership to work',
-  description: 'Free membership and volunteer management software for organizations that depend on their people.',
+  tagline: 'Everyone gets the ball',
+  description: 'Free software that gets every volunteer and member into real work, starting with whoever has waited longest.',
   contact: 'hello@vloora.com',
 } as const;

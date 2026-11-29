@@ -23,17 +23,23 @@ export function Home() {
   const enter = () => navigate(signedIn ? '/start' : '/signup');
   const enterLabel = signedIn ? `Open ${BRAND.name}` : 'Request free access';
   const signIn = () => navigate('/login');
+
   const lime = { bgcolor: vt.lime, color: vt.onLime, '&:hover': { bgcolor: '#B3E12A' } };
-  const outline = { color: vt.onInk, borderColor: vt.onInk, '&:hover': { borderColor: vt.onInk, bgcolor: 'rgba(255,255,255,0.08)' } };
-  const frame = { borderRadius: `${vt.radius}px`, overflow: 'hidden', bgcolor: vt.surface, boxShadow: vt.shadowPop };
-  const heading = { fontFamily: FONT_DISPLAY, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.1 };
+  const inkButton = { bgcolor: vt.ink, color: vt.onInk, '&:hover': { bgcolor: '#2A2550' } };
+  const outlineOnInk = { color: vt.onInk, borderColor: vt.onInk, '&:hover': { borderColor: vt.onInk, bgcolor: 'rgba(255,255,255,0.08)' } };
+  const outlineOnLime = { color: vt.ink, borderColor: vt.ink, '&:hover': { borderColor: vt.ink, bgcolor: 'rgba(20,17,43,0.06)' } };
+  const display = { fontFamily: FONT_DISPLAY, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 0.95 };
+  const h2 = { ...display, fontSize: { xs: '2.25rem', md: '3.5rem' }, mb: 3 };
+  const body = { fontSize: { xs: '1.0625rem', md: '1.25rem' }, lineHeight: 1.5 };
+  const shot = { borderRadius: `${vt.radius}px`, overflow: 'hidden', bgcolor: vt.surface, boxShadow: vt.shadowPop };
+  const gap = { xs: 10, md: 18 };
 
   return (
     <Box sx={{ bgcolor: vt.bg, color: vt.text }}>
-      <Box sx={{ bgcolor: vt.ink, color: vt.onInk }}>
+      <Box sx={{ bgcolor: vt.ink, color: vt.onInk, overflow: 'hidden' }}>
         <Container maxWidth="lg" component="header" sx={{ py: 2.5 }}>
           <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-            <Box sx={{ color: vt.lime }}><Wordmark height={28} /></Box>
+            <Box sx={{ color: vt.lime }}><Wordmark height={26} /></Box>
             <Stack direction="row" spacing={1}>
               {BROWSER_DEMO ? (
                 <Button variant="contained" onClick={demo} sx={lime}>Try the demo</Button>
@@ -46,53 +52,63 @@ export function Home() {
             </Stack>
           </Stack>
         </Container>
-        <Container maxWidth="lg" sx={{ pt: { xs: 6, md: 10 }, pb: { xs: 24, md: 36 } }}>
-          <Box sx={{ maxWidth: 760 }}>
-            <Typography component="h1" sx={{ ...heading, fontSize: { xs: '2.75rem', md: '4.5rem' }, letterSpacing: '-0.035em', lineHeight: 0.95, mb: 3 }}>
-              Put your membership <Box component="em" sx={{ fontStyle: 'italic', color: vt.tangerine }}>to work.</Box>
-            </Typography>
-            <Typography sx={{ fontSize: { xs: '1.0625rem', md: '1.25rem' }, color: vt.onInk2, maxWidth: 600, mb: 1.5 }}>
-              {`${BRAND.name} is ${BRAND.description[0].toLowerCase()}${BRAND.description.slice(1)}`}
-            </Typography>
-            <Typography sx={{ fontSize: { xs: '1.0625rem', md: '1.25rem' }, color: vt.onInk2, maxWidth: 600, mb: 4 }}>
-              Manage your roster, organize committees, recruit volunteers, fill positions and distribute responsibilities across your membership.
-            </Typography>
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
-              {!BROWSER_DEMO && <Button variant="contained" size="large" onClick={enter} sx={lime}>{enterLabel}</Button>}
-              <Button variant={BROWSER_DEMO ? 'contained' : 'outlined'} size="large" onClick={demo} sx={BROWSER_DEMO ? lime : outline}>Try the demo</Button>
-            </Stack>
-            {!BROWSER_DEMO && <Typography sx={{ color: vt.onInk2, mt: 2, fontSize: '0.9375rem' }}>Unlimited members. No per-person fees.</Typography>}
+
+        <Container maxWidth="lg" sx={{ pt: { xs: 7, md: 12 }, pb: { xs: 22, md: 34 } }}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '3fr 2fr' }, gap: { xs: 7, md: 8 }, alignItems: 'end' }}>
+            <Box>
+              <Typography component="h1" sx={{ ...display, fontSize: { xs: '2.9rem', sm: '4.75rem', md: '5.5rem', lg: '6.25rem' }, letterSpacing: '-0.045em', lineHeight: 0.88, mb: 4, whiteSpace: 'nowrap' }}>
+                Everyone gets<Box component="br" />
+                <Box component="em" sx={{ fontStyle: 'italic', color: vt.lime }}>the ball.</Box>
+              </Typography>
+              <Typography sx={{ ...body, fontSize: { xs: '1.125rem', md: '1.375rem' }, color: vt.onInk, maxWidth: 560, mb: 4 }}>
+                {`${BRAND.name} is ${BRAND.description[0].toLowerCase()}${BRAND.description.slice(1)}`}
+              </Typography>
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
+                {!BROWSER_DEMO && <Button variant="contained" size="large" onClick={enter} sx={lime}>{enterLabel}</Button>}
+                <Button variant={BROWSER_DEMO ? 'contained' : 'outlined'} size="large" onClick={demo} sx={BROWSER_DEMO ? lime : outlineOnInk}>Try the demo</Button>
+              </Stack>
+              {!BROWSER_DEMO && <Typography sx={{ color: vt.onInk2, mt: 2, fontSize: '0.9375rem' }}>Free for every organization. Unlimited people.</Typography>}
+            </Box>
+            <Lineup />
           </Box>
         </Container>
       </Box>
 
-      <Container maxWidth="lg" component="main" sx={{ mt: { xs: -20, md: -30 } }}>
-        <Box sx={{ ...frame, mb: { xs: 8, md: 14 } }}>
+      <Container maxWidth="lg" component="main" sx={{ mt: { xs: -16, md: -26 } }}>
+        <Box sx={{ ...shot, mb: gap }}>
           <img src="/screens/today.png" alt="Today: the decisions waiting, this week's work and capacity" style={{ display: 'block', width: '100%' }} />
         </Box>
 
-        <Box sx={{ maxWidth: 760, mb: { xs: 8, md: 14 } }}>
-          <Typography component="h2" sx={{ ...heading, fontSize: { xs: '1.75rem', md: '2.25rem' }, mb: 2.5 }}>A big list means little if the same few people do everything.</Typography>
-          {[
-            'Most groups keep their people in a spreadsheet and their asks in a group chat.',
-            'The reliable few get asked again, and everyone else waits to be asked.',
-            `${BRAND.name} asks the right people for each job and spreads the work across your list.`,
-          ].map((t) => <Typography key={t} sx={{ color: vt.text2, fontSize: { xs: '1.0625rem', md: '1.25rem' }, mb: 1 }}>{t}</Typography>)}
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '5fr 6fr' }, gap: { xs: 3, md: 8 }, mb: gap }}>
+          <Typography component="h2" sx={{ ...h2, mb: 0 }}>A big list means little if the same few people do everything.</Typography>
+          <Box sx={{ pt: { md: 1 } }}>
+            {[
+              'Most groups keep their people in a spreadsheet and their asks in a group chat.',
+              'The reliable few get asked again, and everyone else waits to be asked.',
+              `${BRAND.name} asks the right people for each job and spreads the work across your list.`,
+            ].map((t) => <Typography key={t} sx={{ ...body, color: vt.text2, mb: 1.5 }}>{t}</Typography>)}
+          </Box>
         </Box>
 
-        <Box sx={{ mb: { xs: 8, md: 14 } }}>
-          <Typography component="h2" sx={{ ...heading, fontSize: { xs: '1.75rem', md: '2.25rem' }, mb: 3 }}>How it works</Typography>
-          <Box component="ol" sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr 1fr' }, gap: { xs: 3, md: 5 }, listStyle: 'none', p: 0, m: 0 }}>
+        <Box sx={{ mb: gap }}>
+          <Typography component="h2" sx={h2}>How it works</Typography>
+          <Box component="ol" sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr 1fr' }, gap: { xs: 5, md: 6 }, listStyle: 'none', p: 0, m: 0 }}>
             {STEPS.map((step, i) => (
-              <Box component="li" key={step.title} sx={{ borderTop: `1px solid ${vt.border}`, pt: 2 }}>
-                <Typography component="h3" sx={{ fontWeight: 600, fontSize: '1.125rem', mb: 0.75 }}>{i + 1}. {step.title}</Typography>
-                <Typography sx={{ color: vt.text2 }}>{step.text}</Typography>
+              <Box component="li" key={step.title}>
+                <Typography aria-hidden sx={{ ...display, fontSize: { xs: '5rem', md: '7rem' }, color: vt.tangerine, lineHeight: 0.8, mb: 2 }}>{i + 1}</Typography>
+                <Typography component="h3" sx={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: '1.5rem', letterSpacing: '-0.02em', mb: 1 }}>{step.title}</Typography>
+                <Typography sx={{ color: vt.text2, fontSize: '1.0625rem' }}>{step.text}</Typography>
               </Box>
             ))}
           </Box>
         </Box>
 
-        <Stack spacing={{ xs: 8, md: 14 }} sx={{ mb: { xs: 8, md: 14 } }}>
+        <Stack spacing={gap} sx={{ mb: gap }}>
+          <Feature
+            title="Two buttons on their phone"
+            lines={['Each ask opens a page with the date, the place, what to bring and who to find.', 'People tap Accept or Decline. They never make an account.']}
+            img="/screens/volunteer.png" alt="A volunteer's page on a phone, with a request and the Accept and Decline buttons" phone
+          />
           <Feature
             title="Your roster, your way"
             lines={['Call them members, volunteers or participants. Track the details that matter to you.', 'Turn on renewals and dues if you have them, and run a report of who is due.']}
@@ -103,48 +119,81 @@ export function Home() {
             lines={['See who holds each position, whose term ends soon and which seats are empty.', 'When someone steps down, the next person inherits the notes and the open work.']}
             img="/screens/roles.png" alt="The Roles screen: a vacant committee lead, two terms ending soon and four filled positions"
           />
-          <Feature
-            title="Two buttons on their phone"
-            lines={['Each ask opens a page with the date, the place, what to bring and who to find.', 'People tap Accept or Decline. They never make an account.']}
-            img="/screens/volunteer.png" alt="A volunteer's page on a phone, with a request and the Accept and Decline buttons" phone flip
-          />
         </Stack>
 
-        <Box sx={{ maxWidth: 760, mb: { xs: 8, md: 14 } }}>
-          <Typography component="h2" sx={{ ...heading, fontSize: { xs: '1.75rem', md: '2.25rem' }, mb: 3 }}>Questions</Typography>
-          <Stack spacing={3}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '4fr 7fr' }, gap: { xs: 3, md: 8 }, mb: gap }}>
+          <Typography component="h2" sx={{ ...h2, mb: 0 }}>Questions</Typography>
+          <Stack spacing={3.5}>
             {QUESTIONS.map((q) => (
               <Box key={q.q}>
-                <Typography component="h3" sx={{ fontWeight: 600, fontSize: '1.125rem', mb: 0.5 }}>{q.q}</Typography>
-                {q.a.map((t) => <Typography key={t} sx={{ color: vt.text2 }}>{t}</Typography>)}
+                <Typography component="h3" sx={{ fontWeight: 600, fontSize: '1.1875rem', mb: 0.5 }}>{q.q}</Typography>
+                {q.a.map((t) => <Typography key={t} sx={{ color: vt.text2, fontSize: '1.0625rem' }}>{t}</Typography>)}
               </Box>
             ))}
           </Stack>
         </Box>
+      </Container>
 
-        <Box sx={{ ...frame, bgcolor: vt.ink, color: vt.onInk, textAlign: 'center', p: { xs: 4, md: 8 }, mb: { xs: 6, md: 10 } }}>
-          <Typography component="h2" sx={{ ...heading, fontSize: { xs: '1.75rem', md: '2.25rem' }, mb: 1.5 }}>Put your list to work</Typography>
-          <Typography sx={{ color: vt.onInk2, mb: 3, maxWidth: 480, mx: 'auto' }}>{BROWSER_DEMO ? 'Pick a sample organization and follow the guide through every feature.' : 'Request access now, or try it first with sample data.'}</Typography>
-          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ justifyContent: 'center' }}>
-            {!BROWSER_DEMO && <Button variant="contained" size="large" onClick={enter} sx={lime}>{enterLabel}</Button>}
-            <Button variant={BROWSER_DEMO ? 'contained' : 'outlined'} size="large" onClick={demo} sx={BROWSER_DEMO ? lime : outline}>Try the demo</Button>
+      <Box sx={{ bgcolor: vt.lime, color: vt.ink }}>
+        <Container maxWidth="lg" sx={{ py: { xs: 10, md: 16 } }}>
+          <Typography component="h2" sx={{ ...display, fontSize: { xs: '3rem', md: '5.5rem' }, letterSpacing: '-0.045em', lineHeight: 0.9, mb: 3, maxWidth: 900 }}>
+            Put your list <Box component="em" sx={{ fontStyle: 'italic' }}>to work.</Box>
+          </Typography>
+          <Typography sx={{ ...body, mb: 4, maxWidth: 520 }}>{BROWSER_DEMO ? 'Pick a sample organization and follow the guide through every feature.' : 'Request access now, or try it first with sample data.'}</Typography>
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
+            {!BROWSER_DEMO && <Button variant="contained" size="large" onClick={enter} sx={inkButton}>{enterLabel}</Button>}
+            <Button variant={BROWSER_DEMO ? 'contained' : 'outlined'} size="large" onClick={demo} sx={BROWSER_DEMO ? inkButton : outlineOnLime}>Try the demo</Button>
           </Stack>
-        </Box>
-      </Container>
+        </Container>
+      </Box>
 
-      <Container maxWidth="lg" component="footer" sx={{ py: 3 }}>
-        <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-          <Box sx={{ color: vt.text }}><Wordmark height={20} /></Box>
-          {!BROWSER_DEMO && <Button size="small" onClick={signedIn ? enter : signIn}>{signedIn ? enterLabel : 'Sign in'}</Button>}
-        </Stack>
-      </Container>
+      <Box sx={{ bgcolor: vt.ink, color: vt.onInk }}>
+        <Container maxWidth="lg" component="footer" sx={{ py: 4 }}>
+          <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+            <Box sx={{ color: vt.lime }}><Wordmark height={20} /></Box>
+            {!BROWSER_DEMO && <Button size="small" onClick={signedIn ? enter : signIn} sx={{ color: vt.onInk }}>{signedIn ? enterLabel : 'Sign in'}</Button>}
+          </Stack>
+        </Container>
+      </Box>
+    </Box>
+  );
+}
+
+// Sample people, in the order the ask goes out: never asked first, then the longest wait.
+const LINEUP = [
+  { name: 'Marcus Webb', wait: 'Never asked', days: 100 },
+  { name: 'Theo Grant', wait: 'Never asked', days: 92 },
+  { name: 'Amara Okafor', wait: '79 days since an ask', days: 79 },
+  { name: 'Priya Shah', wait: '30 days since an ask', days: 30 },
+  { name: 'Luis Romero', wait: 'Asked this week', days: 6 },
+];
+
+/** The hero graphic: who gets asked next, drawn as a lineup sorted by wait. */
+function Lineup() {
+  const { vt } = useTheme();
+  return (
+    <Box component="ol" aria-label="Who gets asked next, longest wait first" sx={{ listStyle: 'none', p: 0, m: 0 }}>
+      {LINEUP.map((p, i) => {
+        const first = i === 0;
+        return (
+          <Box component="li" key={p.name} sx={{ mb: 2.25 }}>
+            <Stack direction="row" sx={{ alignItems: 'baseline', justifyContent: 'space-between', mb: 0.75 }}>
+              <Typography sx={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: first ? '1.375rem' : '1.0625rem', color: first ? vt.lime : vt.onInk, letterSpacing: '-0.01em' }}>{p.name}</Typography>
+              <Typography sx={{ fontSize: '0.875rem', color: first ? vt.lime : vt.onInk2 }}>{first ? 'Ask first' : p.wait}</Typography>
+            </Stack>
+            <Box sx={{ height: first ? 14 : 8, borderRadius: 999, bgcolor: 'rgba(255,255,255,0.08)' }}>
+              <Box sx={{ height: '100%', width: `${p.days}%`, borderRadius: 999, bgcolor: first ? vt.lime : i < 2 ? vt.tangerine : vt.onInk2 }} />
+            </Box>
+          </Box>
+        );
+      })}
     </Box>
   );
 }
 
 const STEPS = [
   { title: 'Bring your list', text: `Upload a spreadsheet or your old system's export. ${BRAND.name} recognizes the usual columns.` },
-  { title: 'Set up your roles', text: 'Add your board, committees and positions, with who holds each one and until when.' },
+  { title: 'Give everyone a first task', text: 'Each person nobody has asked yet gets a suggested first task. You approve it before it goes out.' },
   { title: 'Put people to work', text: `Write a task, and ${BRAND.name} emails the people who fit. Whoever has waited longest goes first.` },
 ];
 
@@ -164,8 +213,8 @@ function Feature({ title, lines, img, alt, phone, flip }: { title: string; lines
   return (
     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '2fr 3fr' }, gap: { xs: 3, md: 8 }, alignItems: 'center' }}>
       <Box sx={{ order: { md: flip ? 2 : 1 } }}>
-        <Typography component="h2" sx={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: '1.75rem', letterSpacing: '-0.02em', lineHeight: 1.1, mb: 2 }}>{title}</Typography>
-        {lines.map((t) => <Typography key={t} sx={{ color: vt.text2, fontSize: '1.0625rem', mb: 1 }}>{t}</Typography>)}
+        <Typography component="h2" sx={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: { xs: '2rem', md: '2.75rem' }, letterSpacing: '-0.03em', lineHeight: 0.95, mb: 2.5 }}>{title}</Typography>
+        {lines.map((t) => <Typography key={t} sx={{ color: vt.text2, fontSize: { xs: '1.0625rem', md: '1.1875rem' }, mb: 1 }}>{t}</Typography>)}
       </Box>
       <Box sx={{ order: { md: flip ? 1 : 2 }, display: 'flex', justifyContent: 'center' }}>
         <Box sx={{ borderRadius: `${vt.radius}px`, overflow: 'hidden', bgcolor: vt.surface, boxShadow: vt.shadowPop, width: phone ? 320 : '100%', maxWidth: '100%' }}>
