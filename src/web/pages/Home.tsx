@@ -69,7 +69,11 @@ export function Home() {
               </Stack>
               {!BROWSER_DEMO && <Typography sx={{ color: vt.onInk2, mt: 2, fontSize: '0.9375rem' }}>Free for every organization. Unlimited people.</Typography>}
             </Box>
-            <Lineup />
+            <Box sx={{ display: 'flex', justifyContent: { xs: 'center', md: 'flex-end' } }}>
+              <Box sx={{ width: { xs: 280, md: 340 }, borderRadius: '28px', overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,0.45)', transform: { md: 'rotate(3deg)' }, border: `6px solid ${vt.lime}` }}>
+                <img src="/screens/volunteer.png" alt="A volunteer's phone: a request to drive donation pickups, with the time, the place, who to find, what to bring and the Accept and Decline buttons" style={{ display: 'block', width: '100%' }} />
+              </Box>
+            </Box>
           </Box>
         </Container>
       </Box>
@@ -90,37 +94,9 @@ export function Home() {
           </Box>
         </Box>
 
-        <Box sx={{ mb: gap }}>
-          <Typography component="h2" sx={h2}>How it works</Typography>
-          <Box component="ol" sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr 1fr' }, gap: { xs: 5, md: 6 }, listStyle: 'none', p: 0, m: 0 }}>
-            {STEPS.map((step, i) => (
-              <Box component="li" key={step.title}>
-                <Typography aria-hidden sx={{ ...display, fontSize: { xs: '5rem', md: '7rem' }, color: vt.tangerine, lineHeight: 0.8, mb: 2 }}>{i + 1}</Typography>
-                <Typography component="h3" sx={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: '1.5rem', letterSpacing: '-0.02em', mb: 1 }}>{step.title}</Typography>
-                <Typography sx={{ color: vt.text2, fontSize: '1.0625rem' }}>{step.text}</Typography>
-              </Box>
-            ))}
-          </Box>
-        </Box>
-
         <Stack spacing={gap} sx={{ mb: gap }}>
-          <Feature
-            title="Two buttons on their phone"
-            lines={['Each ask opens a page with the date, the place, what to bring and who to find.', 'People tap Accept or Decline. They never make an account.']}
-            img="/screens/volunteer.png" alt="A volunteer's page on a phone, with a request and the Accept and Decline buttons" phone
-          />
-          <Feature
-            title="Your roster, your way"
-            lines={['Call them members, volunteers or participants. Track the details that matter to you.', 'Turn on renewals and dues if you have them, and run a report of who is due.']}
-            img="/screens/roster.png" alt="The people list for a coaches association, with each member's category" flip
-          />
-          <Feature
-            title="Every role has a history"
-            lines={['See who holds each position, whose term ends soon and which seats are empty.', 'When someone steps down, the next person inherits the notes and the open work.']}
-            img="/screens/roles.png" alt="The Roles screen: a vacant committee lead, two terms ending soon and four filled positions"
-          />
+          {PILLARS.map((p, i) => <Feature key={p.title} n={i + 1} {...p} flip={i % 2 === 1} />)}
         </Stack>
-
       </Container>
 
       <Box sx={{ bgcolor: vt.lime, color: vt.ink }}>
@@ -140,6 +116,7 @@ export function Home() {
         <Container maxWidth="lg" component="footer" sx={{ py: 4 }}>
           <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
             <Box sx={{ color: vt.lime }}><Wordmark height={20} /></Box>
+            <Button size="small" onClick={() => navigate('/questions')} sx={{ color: vt.onInk, ml: 'auto', mr: 1 }}>Questions</Button>
             {!BROWSER_DEMO && <Button size="small" onClick={signedIn ? enter : signIn} sx={{ color: vt.onInk }}>{signedIn ? enterLabel : 'Sign in'}</Button>}
           </Stack>
         </Container>
@@ -148,49 +125,36 @@ export function Home() {
   );
 }
 
-// Sample people, in the order the ask goes out: never asked first, then the longest wait.
-const LINEUP = [
-  { name: 'Marcus Webb', wait: 'Never asked', days: 100 },
-  { name: 'Theo Grant', wait: 'Never asked', days: 92 },
-  { name: 'Amara Okafor', wait: '79 days since an ask', days: 79 },
-  { name: 'Priya Shah', wait: '30 days since an ask', days: 30 },
-  { name: 'Luis Romero', wait: 'Asked this week', days: 6 },
+// What the tool is for, in the owner's order.
+const PILLARS = [
+  {
+    title: 'Find the work',
+    lines: ['Start from what you need to run, like a Saturday delivery or a fall food drive.', `${BRAND.name} breaks it into the assignments it can't happen without and shows where you have nobody.`],
+    img: '/screens/need-detail.png', alt: 'The Saturday delivery need: two assignments ready, three gaps and 20 eligible people, with a driver shift that has no match',
+  },
+  {
+    title: 'Mobilize people on short notice',
+    lines: ['Pick a task and see everyone who fits, sorted and ready to ask.', 'Each person gets a private link in the email or text you already use, and answers with Accept or Decline from their phone.'],
+    img: '/screens/ask.png', alt: 'Asking people for a driver shift: four who fit, never asked first, and a list of who is not eligible and why',
+  },
+  {
+    title: 'Hours, dues and records in one place',
+    lines: ['Hours count themselves when a shift is over.', 'Dues, renewals and the details you keep in spreadsheets live with each person, with a report of who is due.'],
+    img: '/screens/roster.png', alt: "The people list for a coaches association, with each member's category",
+  },
+  {
+    title: 'Keep everything when leadership turns over',
+    lines: ['New officers find the notes, open work and history the last ones left.', 'Export your people and tasks whenever you want.'],
+    img: '/screens/roles.png', alt: 'The Roles screen, with who holds each position and when their term ends',
+  },
 ];
 
-/** The hero graphic: who gets asked next, drawn as a lineup sorted by wait. */
-function Lineup() {
+function Feature({ n, title, lines, img, alt, phone, flip }: { n?: number; title: string; lines: string[]; img: string; alt: string; phone?: boolean; flip?: boolean }) {
   const { vt } = useTheme();
   return (
-    <Box component="ol" aria-label="Who gets asked next, longest wait first" sx={{ listStyle: 'none', p: 0, m: 0 }}>
-      {LINEUP.map((p, i) => {
-        const first = i === 0;
-        return (
-          <Box component="li" key={p.name} sx={{ mb: 2.25 }}>
-            <Stack direction="row" sx={{ alignItems: 'baseline', justifyContent: 'space-between', mb: 0.75 }}>
-              <Typography sx={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: first ? '1.375rem' : '1.0625rem', color: first ? vt.lime : vt.onInk, letterSpacing: '-0.01em' }}>{p.name}</Typography>
-              <Typography sx={{ fontSize: '0.875rem', color: first ? vt.lime : vt.onInk2 }}>{first ? 'Ask first' : p.wait}</Typography>
-            </Stack>
-            <Box sx={{ height: first ? 14 : 8, borderRadius: 999, bgcolor: 'rgba(255,255,255,0.08)' }}>
-              <Box sx={{ height: '100%', width: `${p.days}%`, borderRadius: 999, bgcolor: first ? vt.lime : i < 2 ? vt.tangerine : vt.onInk2 }} />
-            </Box>
-          </Box>
-        );
-      })}
-    </Box>
-  );
-}
-
-const STEPS = [
-  { title: 'Bring your list', text: `Upload a spreadsheet or your old system's export. ${BRAND.name} recognizes the usual columns.` },
-  { title: 'Give everyone a first task', text: 'Each person nobody has asked yet gets a suggested first task. You approve it before it goes out.' },
-  { title: 'Put people to work', text: `Write a task, and ${BRAND.name} emails the people who fit. Whoever has waited longest goes first.` },
-];
-
-function Feature({ title, lines, img, alt, phone, flip }: { title: string; lines: string[]; img: string; alt: string; phone?: boolean; flip?: boolean }) {
-  const { vt } = useTheme();
-  return (
-    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '2fr 3fr' }, gap: { xs: 3, md: 8 }, alignItems: 'center' }}>
+    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: flip ? '3fr 2fr' : '2fr 3fr' }, gap: { xs: 3, md: 8 }, alignItems: 'center' }}>
       <Box sx={{ order: { md: flip ? 2 : 1 } }}>
+        {n && <Typography aria-hidden sx={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: { xs: '4.5rem', md: '6rem' }, color: vt.tangerine, letterSpacing: '-0.04em', lineHeight: 0.8, mb: 2 }}>{n}</Typography>}
         <Typography component="h2" sx={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: { xs: '2rem', md: '2.75rem' }, letterSpacing: '-0.03em', lineHeight: 0.95, mb: 2.5 }}>{title}</Typography>
         {lines.map((t) => <Typography key={t} sx={{ color: vt.text2, fontSize: { xs: '1.0625rem', md: '1.1875rem' }, mb: 1 }}>{t}</Typography>)}
       </Box>

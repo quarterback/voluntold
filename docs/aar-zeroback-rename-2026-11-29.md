@@ -17,18 +17,24 @@
 1. Searched the web for other uses of Zeroback and for volunteer tools that sell engagement (Rosterfy, Volunteero, Better Impact, Zelos). Reported the results to the owner.
 2. Changed `src/shared/brand.ts`: name Zeroback, tagline "Everyone gets the ball", and a description about activation.
 3. Drew Zeroback wordmark outlines from PP Object Sans Heavy with fontTools. Updated `src/web/Wordmark.tsx`, `public/wordmark.svg`, `public/favicon.svg`, and the mark in `scripts/og-card.html`.
-4. Redesigned `src/web/pages/Home.tsx`: a larger headline, a lineup graphic of five sample people sorted by wait, big tangerine step numbers in place of rule lines, the volunteer phone feature moved first, a two column problem section, a full width lime closing band, and an ink footer. Kept the owner's existing body copy. Added one step, "Give everyone a first task."
+4. Redesigned `src/web/pages/Home.tsx` (first version): a larger headline, a lineup graphic of five sample people sorted by wait, big tangerine step numbers in place of rule lines, the volunteer phone feature moved first, a two column problem section, a full width lime closing band, and an ink footer. Kept the owner's existing body copy. Added one step, "Give everyone a first task."
 5. Renamed the README title and description. Wrote decision 0018.
 6. Built the browser demo and took screenshots of the page at 1440 and 390 pixels. Neither width scrolls sideways. Kept the headline's first line on one line at every width.
 7. The owner then asked: "why are there \"questions\" at the end of the page? FAQs are old. and are distracting". Removed the Questions section. Free and unlimited people still appear under the hero buttons, and "They never make an account" stays in the phone feature.
-8. Ran `npm run check`: typecheck, both builds and all 80 tests pass. Ran `npm run check:docs`: Prosekeep finds nothing in the docs or the interface copy, and every ClosedTab record scores 6 of 6. It still exits with an error because of 23 guide stops in `src/web/pages/Guide.tsx` that run past its 20 word limit; this run didn't touch that file.
+8. The owner then said the questions "can exist somewhere but not on the single page", that the roles text repeated "the least interesting things" about the tool, and that the tool is for organizations that don't know how to mobilize people: "1) helping you identify tasks 2) to quickly mobilize volunteers and to sort existing ones when you need them on short notice 3) tracking volunteer hours, membersip tdues and other information that rightn ow you have in spreadsheets 4) when membership leadership turns ove,r the tool keeps your stuff and it can be exported too". He also asked why the hero led with "days since an ask". The agent:
+    - Moved the questions to their own page at `/questions`, linked from the footer.
+    - Replaced "How it works" and the three features with four numbered sections in his order: Find the work, Mobilize people on short notice, Hours, dues and records in one place, Keep everything when leadership turns over.
+    - Replaced the hero's wait lineup with the volunteer's phone page.
+    - Changed the description to "Free software that helps organizations find the work, mobilize their people on short notice and keep their records in one place," in `brand.ts` and on the demo intro.
+    - Took two new screens from the demo for the first two sections: `public/screens/need-detail.png` and `public/screens/ask.png`.
+9. Ran `npm run check`: typecheck, both builds and all 80 tests pass. Ran `npm run check:docs`: Prosekeep finds nothing in the docs or the interface copy, and every ClosedTab record scores 6 of 6. It still exits with an error because of 23 guide stops in `src/web/pages/Guide.tsx` that run past its 20 word limit; this run didn't touch that file.
 
 **What it produced or changed:** the files above and this record.
 **Where actual behavior differed from the instruction:** the domain stays manyarms.app, because the owner hasn't named a new one.
 **Stayed within granted authority?** Yes.
 
 ## 3. Judgment: human in the loop
-**Decisions the agent made on its own:** the tagline, the description, the first task step text, the wordmark tracking, the lineup graphic and its sample names, and the page layout.
+**Decisions the agent made on its own:** the tagline, the first description, the section headings and lines for the owner's four points, the wordmark tracking, the lineup graphic and its sample names, and the page layout.
 **Of those, which should a human have made or seen:** the tagline and the description, since the owner writes his own copy.
 **Where a human actually intervened:** the owner chose the name and the activation focus, and told the agent to stop asking and redesign the page.
 **Points where it should have escalated and didn't:** none known.
@@ -37,7 +43,7 @@
 ## 4. Deviation: the gaps
 **Gaps between intent and action, and why (root cause):** the social card image `public/og.png` still shows the old name; it needs regenerating from `scripts/og-card.html` once the domain is set. `public/apple-touch-icon.png`, `icon-512.png` and the PNG favicons also still show the old M. The 23 long guide stops in `Guide.tsx` fail `check:docs` as they did before this run.
 **Good deviations:** none.
-**Confidently wrong:** none known.
+**Confidently wrong:** the first version led the hero with a list sorted by days since an ask. The owner said that isn't what the tool is best for.
 
 ## 5. Consequence: what it cost or risked
 **Actual outcome:** a redesigned product page under the Zeroback name, on a branch for review.

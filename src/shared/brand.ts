@@ -6,6 +6,6 @@ export const BRAND = {
   name: 'Zeroback',
   domain: 'manyarms.app',
   tagline: 'Everyone gets the ball',
-  description: 'Free software that gets every volunteer and member into real work, starting with whoever has waited longest.',
+  description: 'Free software that helps organizations find the work, mobilize their people on short notice and keep their records in one place.',
   contact: 'hello@vloora.com',
 } as const;

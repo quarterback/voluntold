@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { Home } from './pages/Home';
+import { Questions } from './pages/Questions';
 import { Alternative } from './pages/Alternative';
 import { Login } from './pages/Login';
 import { Start } from './pages/Start';
@@ -34,6 +35,7 @@ export function App() {
       <Route path="/login" element={BROWSER_DEMO ? <DemoLogin /> : <Login />} />
       <Route path="/me" element={<VolunteerPage />} />
       <Route path="/" element={<Home />} />
+      <Route path="/questions" element={<Questions />} />
       <Route path="/wildapricot-alternative" element={<Alternative id="wildapricot" />} />
       <Route path="/galaxy-digital-alternative" element={<Alternative id="galaxy" />} />
       <Route path="/start" element={<Start />} />
