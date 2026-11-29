@@ -17,10 +17,11 @@
 1. Searched the web for other uses of Zeroback and for volunteer tools that sell engagement (Rosterfy, Volunteero, Better Impact, Zelos). Reported the results to the owner.
 2. Changed `src/shared/brand.ts`: name Zeroback, tagline "Everyone gets the ball", and a description about activation.
 3. Drew Zeroback wordmark outlines from PP Object Sans Heavy with fontTools. Updated `src/web/Wordmark.tsx`, `public/wordmark.svg`, `public/favicon.svg`, and the mark in `scripts/og-card.html`.
-4. Redesigned `src/web/pages/Home.tsx`: a larger headline, a lineup graphic of five sample people sorted by wait, big tangerine step numbers in place of rule lines, the volunteer phone feature moved first, a two column problem section and questions list, a full width lime closing band, and an ink footer. Kept the owner's existing body copy. Added one step, "Give everyone a first task."
+4. Redesigned `src/web/pages/Home.tsx`: a larger headline, a lineup graphic of five sample people sorted by wait, big tangerine step numbers in place of rule lines, the volunteer phone feature moved first, a two column problem section, a full width lime closing band, and an ink footer. Kept the owner's existing body copy. Added one step, "Give everyone a first task."
 5. Renamed the README title and description. Wrote decision 0018.
 6. Built the browser demo and took screenshots of the page at 1440 and 390 pixels. Neither width scrolls sideways. Kept the headline's first line on one line at every width.
-7. Ran `npm run check`: typecheck, both builds and all 80 tests pass. Ran `npm run check:docs`: Prosekeep finds nothing in the docs or the interface copy, and every ClosedTab record scores 6 of 6. It still exits with an error because of 23 guide stops in `src/web/pages/Guide.tsx` that run past its 20 word limit; this run didn't touch that file.
+7. The owner then asked: "why are there \"questions\" at the end of the page? FAQs are old. and are distracting". Removed the Questions section. Free and unlimited people still appear under the hero buttons, and "They never make an account" stays in the phone feature.
+8. Ran `npm run check`: typecheck, both builds and all 80 tests pass. Ran `npm run check:docs`: Prosekeep finds nothing in the docs or the interface copy, and every ClosedTab record scores 6 of 6. It still exits with an error because of 23 guide stops in `src/web/pages/Guide.tsx` that run past its 20 word limit; this run didn't touch that file.
 
 **What it produced or changed:** the files above and this record.
 **Where actual behavior differed from the instruction:** the domain stays manyarms.app, because the owner hasn't named a new one.

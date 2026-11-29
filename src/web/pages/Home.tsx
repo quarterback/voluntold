@@ -121,17 +121,6 @@ export function Home() {
           />
         </Stack>
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '4fr 7fr' }, gap: { xs: 3, md: 8 }, mb: gap }}>
-          <Typography component="h2" sx={{ ...h2, mb: 0 }}>Questions</Typography>
-          <Stack spacing={3.5}>
-            {QUESTIONS.map((q) => (
-              <Box key={q.q}>
-                <Typography component="h3" sx={{ fontWeight: 600, fontSize: '1.1875rem', mb: 0.5 }}>{q.q}</Typography>
-                {q.a.map((t) => <Typography key={t} sx={{ color: vt.text2, fontSize: '1.0625rem' }}>{t}</Typography>)}
-              </Box>
-            ))}
-          </Stack>
-        </Box>
       </Container>
 
       <Box sx={{ bgcolor: vt.lime, color: vt.ink }}>
@@ -195,17 +184,6 @@ const STEPS = [
   { title: 'Bring your list', text: `Upload a spreadsheet or your old system's export. ${BRAND.name} recognizes the usual columns.` },
   { title: 'Give everyone a first task', text: 'Each person nobody has asked yet gets a suggested first task. You approve it before it goes out.' },
   { title: 'Put people to work', text: `Write a task, and ${BRAND.name} emails the people who fit. Whoever has waited longest goes first.` },
-];
-
-const QUESTIONS = [
-  { q: 'What does it cost?', a: ["It's free, with unlimited members. Request access and we'll set you up."] },
-  { q: 'Who is it for?', a: ['Associations, clubs, nonprofits and community groups whose members are adults.'] },
-  { q: 'Do our members need to pay dues?', a: ['No. Renewals and dues are off until you turn them on.'] },
-  { q: 'What happens when a board member steps down?', a: ['Their role keeps its responsibilities, handoff notes and open tasks. The next person sees what they inherit.'] },
-  { q: 'Can people apply to join?', a: ['Yes. Turn on your application page, share the link and accept each applicant.'] },
-  { q: 'Can we move from another system?', a: [`Yes. Export a CSV from your current software and import it. ${BRAND.name} recognizes common column names.`] },
-  { q: 'Do members need an account?', a: ['No. Each person gets email from you and answers from any phone.'] },
-  { q: 'Can we take our data with us?', a: ['Yes. Export your roster and tasks whenever you want.'] },
 ];
 
 function Feature({ title, lines, img, alt, phone, flip }: { title: string; lines: string[]; img: string; alt: string; phone?: boolean; flip?: boolean }) {
