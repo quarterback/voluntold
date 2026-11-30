@@ -35,7 +35,7 @@ export function Questions() {
 }
 
 const QUESTIONS = [
-  { q: 'What does it cost?', a: ["It's free, with unlimited members. Request access and we'll set you up."] },
+  { q: 'What does it cost?', a: ["Nothing. Request access and we'll set you up."] },
   { q: 'Who is it for?', a: ['Associations, clubs, nonprofits and community groups whose members are adults.'] },
   { q: 'Do our members need to pay dues?', a: ['No. Renewals and dues are off until you turn them on.'] },
   { q: 'What happens when a board member steps down?', a: ['Their role keeps its responsibilities, handoff notes and open tasks. The next person sees what they inherit.'] },

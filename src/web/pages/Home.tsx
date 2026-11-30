@@ -58,7 +58,6 @@ export function Home() {
                 {!BROWSER_DEMO && <Button variant="contained" size="large" onClick={enter} sx={lime}>{enterLabel}</Button>}
                 <Button variant={BROWSER_DEMO ? 'contained' : 'outlined'} size="large" onClick={demo} sx={BROWSER_DEMO ? lime : outlineOnInk}>Try the demo</Button>
               </Stack>
-              {!BROWSER_DEMO && <Typography sx={{ color: vt.onInk2, mt: 2, fontSize: '0.9375rem', fontWeight: 500 }}>It's free for any organization, with no limit on people.</Typography>}
             </Box>
             <Box sx={{ display: 'flex', justifyContent: { xs: 'center', md: 'flex-end' } }}>
               <Box sx={{ width: { xs: 280, md: 340 }, borderRadius: '28px', overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,0.45)', transform: { md: 'rotate(3deg)' }, border: `6px solid ${vt.lime}` }}>
@@ -82,16 +81,16 @@ export function Home() {
         </Box>
 
         <Stack spacing={gap} sx={{ mb: gap }}>
-          {PILLARS.map((p, i) => <Feature key={p.title} n={i + 1} {...p} flip={i % 2 === 1} />)}
+          {PILLARS.map((p, i) => <Feature key={p.title} {...p} flip={i % 2 === 1} />)}
         </Stack>
       </Container>
 
       <Box sx={{ bgcolor: vt.lime, color: vt.ink }}>
         <Container maxWidth="lg" sx={{ py: { xs: 10, md: 16 } }}>
-          <Typography component="h2" sx={{ ...display, fontSize: { xs: '3rem', md: '5.5rem' }, letterSpacing: '-0.045em', lineHeight: 0.9, mb: 3, maxWidth: 900 }}>
+          <Typography component="h2" sx={{ ...display, fontSize: { xs: '3rem', md: '5.5rem' }, letterSpacing: '-0.045em', lineHeight: 0.9, mb: 5, maxWidth: 900 }}>
             Put your list to work.
           </Typography>
-          <Typography sx={{ ...body, mb: 4, maxWidth: 520 }}>{BROWSER_DEMO ? 'Pick a sample organization and follow the guide through every feature.' : 'Request access now, or try it first with sample data.'}</Typography>
+          {BROWSER_DEMO && <Typography sx={{ ...body, mb: 4, maxWidth: 520 }}>Pick a sample organization and follow the guide through every feature.</Typography>}
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
             {!BROWSER_DEMO && <Button variant="contained" size="large" onClick={enter} sx={inkButton}>{enterLabel}</Button>}
             <Button variant={BROWSER_DEMO ? 'contained' : 'outlined'} size="large" onClick={demo} sx={BROWSER_DEMO ? inkButton : outlineOnLime}>Try the demo</Button>
@@ -126,22 +125,21 @@ const PILLARS = [
   },
   {
     title: 'Hours, dues and records in one place',
-    lines: [`${BRAND.name} logs hours when a shift ends. Dues, renewals and the other details you now keep in spreadsheets sit on each person's record, and a report shows who owes dues.`],
+    lines: [`${BRAND.name} logs hours when a shift ends. Dues, renewals and the other details you keep in spreadsheets go on each person's record.`],
     img: '/screens/roster.png', alt: "The people list for a design association: two applications waiting, then members with their category",
   },
   {
     title: 'Keep everything when leadership turns over',
-    lines: ['When officers change, the new ones get the notes, open work and history the last ones left. You can export all of it at any time.'],
+    lines: ['New officers get the notes, open work and history their predecessors left. You can export all of it at any time.'],
     img: '/screens/roles.png', alt: 'The Roles screen: a vacant mentorship lead, a treasurer term ending soon, and who holds each other position until when',
   },
 ];
 
-function Feature({ n, title, lines, img, alt, phone, flip }: { n?: number; title: string; lines: string[]; img: string; alt: string; phone?: boolean; flip?: boolean }) {
+function Feature({ title, lines, img, alt, phone, flip }: { title: string; lines: string[]; img: string; alt: string; phone?: boolean; flip?: boolean }) {
   const { vt } = useTheme();
   return (
     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: flip ? '3fr 2fr' : '2fr 3fr' }, gap: { xs: 3, md: 8 }, alignItems: 'center' }}>
       <Box sx={{ order: { md: flip ? 2 : 1 } }}>
-        {n && <Typography aria-hidden sx={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: { xs: '4.5rem', md: '6rem' }, color: vt.tangerine, letterSpacing: '-0.04em', lineHeight: 0.8, mb: 2 }}>{n}</Typography>}
         <Typography component="h2" sx={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: { xs: '2rem', md: '2.75rem' }, letterSpacing: '-0.03em', lineHeight: 0.95, mb: 2.5 }}>{title}</Typography>
         {lines.map((t) => <Typography key={t} sx={{ color: vt.text2, fontSize: { xs: '1.0625rem', md: '1.1875rem' }, lineHeight: 1.55, fontWeight: 500, mb: 1 }}>{t}</Typography>)}
       </Box>

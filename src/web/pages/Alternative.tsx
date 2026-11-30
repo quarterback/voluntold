@@ -115,8 +115,7 @@ export function Alternative({ id }: { id: keyof typeof COMPETITORS }) {
 
 
         <Box sx={{ ...frame, bgcolor: vt.ink, color: vt.onInk, textAlign: 'center', p: { xs: 4, md: 8 }, mb: { xs: 6, md: 10 } }}>
-          <Typography component="h2" sx={{ ...heading, fontSize: { xs: '1.75rem', md: '2.25rem' }, mb: 1.5 }}>{BRAND.tagline}</Typography>
-          <Typography sx={{ color: vt.onInk2, fontWeight: 500, mb: 3, maxWidth: 480, mx: 'auto' }}>Request access now, or try it first with sample data.</Typography>
+          <Typography component="h2" sx={{ ...heading, fontSize: { xs: '1.75rem', md: '2.25rem' }, mb: 3 }}>{BRAND.tagline}</Typography>
           <Box sx={{ display: 'flex', justifyContent: 'center' }}>{buttons}</Box>
         </Box>
       </Container>
@@ -151,13 +150,12 @@ export const COMPETITORS = {
   // Price from wildapricot.com/pricing, checked November 27, 2026.
   wildapricot: {
     name: 'WildApricot',
-    intro: ['Keep your roster, renewals, roles and member email in one place.', `${BRAND.name} is free for any number of members. Your bill stays at zero as you grow.`],
+    intro: ['Keep your roster, renewals, roles and member email in one place. Your bill stays at zero as your list grows.'],
     costHeading: 'What a growing list costs',
     price: { price: '$66', unit: 'a month', lines: ['For up to 100 contacts, billed monthly.', 'The price goes up as your contact count grows.'] },
-    ours: { ...FREE, lines: ['For any number of members.', 'Every feature is included.'] },
+    ours: { ...FREE, lines: ['Every feature, at any size.'] },
     compare: [
       ['Price', '$66 a month for 100 contacts', 'Free'],
-      ['As your list grows', 'Price goes up with every tier', 'Still free'],
       ['Member roster and custom fields', 'Yes', 'Yes'],
       ['Renewal reminders', 'Yes', 'Automatic or one click'],
       ['Application page', 'Yes', 'Yes, you approve each applicant'],
@@ -177,10 +175,10 @@ export const COMPETITORS = {
   // membership renewals, dues or board terms on its product pages.
   galaxy: {
     name: 'Galaxy Digital',
-    intro: ['Run your volunteers and your members from one roster.', `${BRAND.name} is free. Request access today and skip the sales demo.`],
+    intro: ['Run your volunteers and your members from one roster, and skip the sales demo.'],
     costHeading: 'What it takes to start',
-    price: { price: 'Quote', unit: '', lines: ['Custom price after a sales demo.', 'No price on the website.'] },
-    ours: { ...FREE, lines: ['For any number of people.', 'Request access and start today.'] },
+    price: { price: 'Quote', unit: '', lines: ['Custom price after a sales demo.'] },
+    ours: { ...FREE, lines: ['Every feature, at any size.'] },
     compare: [
       ['Price', 'Custom quote', 'Free'],
       ['Getting started', 'Book a sales demo', 'Request access online'],

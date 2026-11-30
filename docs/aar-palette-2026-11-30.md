@@ -18,7 +18,8 @@
 2. Set marketing body text in Neue Montreal Medium with more line height. Deployed.
 3. Proposed a palette: ultramarine ink #1E22AA, marigold #FFC531 for primary buttons and on states, a neutral cool ground, tangerine only for attention. Removed the single italic accent word from three headlines. Showed screenshots; pushed the work with the pull request in draft until approval.
 4. After approval, regenerated the share card, favicon, app icons, LinkedIn logo and backgrounds, and retook six app screenshots from the browser demo. The roster and roles shots now come from Riverbend Design Alliance, because the earlier coaches association isn't a demo sample and Eastside Pantry has no roles. Updated their alt text.
-5. Ran `npm run check` (80 tests) and `npm run check:docs`.
+5. The owner then asked to run the page text through the humanizer patterns, remove eyebrows and overexplaining text under AP style, and drop the unlimited message, which read as bolted on. The agent removed the line under the hero buttons, the tangerine numbers above each feature, the closing band's sentence that repeated its buttons, a trailing clause on the records section, and repeated lines on the comparison pages and questions page.
+6. Ran `npm run check` (80 tests) and `npm run check:docs`.
 
 **What it produced or changed:** `src/web/theme.ts`, `Home.tsx`, `Alternative.tsx`, `Questions.tsx`, `Guide.tsx`, `SetupGuide.tsx`, `public/screens/*`, `public/og.png`, icons, `public/favicon.svg`, `public/wordmark.svg`, `scripts/og-card.html`, `scripts/make-linkedin.mjs`, `docs/brand/linkedin/*`, this record.
 **Where actual behavior differed from the instruction:** None.
