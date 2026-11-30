@@ -24,13 +24,15 @@ After the organization exists, a helper stays with the person from screen to scr
 | Step | Finishes when | Can skip |
 |---|---|---|
 | Create your organization | Always done | |
-| Add another admin | The organization has two people who can sign in | Yes |
-| Bring in your people | The organization has one person | |
-| Check what you track about people | The person chooses Done on Custom fields | Yes |
 | Create your first task | The organization has one task | |
+| Add your people | The organization has one person | |
 | Ask people to help | The organization has sent one ask | |
+| Check what you track about people | The person chooses Done on Custom fields | Yes |
+| Add another admin | The organization has two people who can sign in | Yes |
 
-- **Before the person goes there,** the guide shows the step's name, one line on what it is for, and one button. "Bring in your people" also has "Add one person". Its line follows the sign-up answer: upload your spreadsheet, or export from your current tool.
+The first task comes before the list ([decision 0019](../decisions/0019-start-before-the-list.md)). A new group gets something done before it moves any data.
+
+- **Before the person goes there,** the guide shows the step's name, one line on what it is for, and one button. "Add your people" has three: "Copy join link", "Import a list" and "Add one person". "Copy join link" turns on the public application page and copies its address, for the person to post in a group chat or email list. It shows for admins of an approved organization. Before approval, the guide says the link turns on when we approve the organization.
 - **Once they are on that screen,** the line changes to what to do there, and the button goes away. On a phone the sheet shrinks to a strip, so it stays out of the way of the work.
 - **When the step is done,** the guide moves to the next one by itself. The server counts admins, people, tasks, and asks each time the person changes screens. Nobody ticks a box.
 - **All steps** are listed under the current one on a wide screen, and behind a button on a phone. Tapping one opens it.

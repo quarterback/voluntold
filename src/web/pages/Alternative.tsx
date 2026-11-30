@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Box, Button, Container, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { Wordmark } from '../Wordmark';
+import { SiteFooter } from '../SiteFooter';
 import { FONT_DISPLAY } from '../theme';
 import { BROWSER_DEMO } from '../demoMode';
 import { BRAND } from '../../shared/brand';
@@ -111,6 +112,7 @@ export function Alternative({ id }: { id: keyof typeof COMPETITORS }) {
           <Box component="ol" sx={{ pl: 3, m: 0, '& li': { mb: 1.5, color: vt.text2, fontSize: '1.0625rem', fontWeight: 500, lineHeight: 1.55 } }}>
             {c.migrate.map((t) => <li key={t}>{t}</li>)}
           </Box>
+          <Typography sx={{ color: vt.text2, fontSize: '1.0625rem', fontWeight: 500, lineHeight: 1.55, mt: 2 }}>Or skip the export. Share your join link and people add themselves.</Typography>
         </Box>
 
 
@@ -120,11 +122,7 @@ export function Alternative({ id }: { id: keyof typeof COMPETITORS }) {
         </Box>
       </Container>
 
-      <Container maxWidth="lg" component="footer" sx={{ py: 3 }}>
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ alignItems: { sm: 'center' }, justifyContent: 'space-between' }}>
-          <Box component="a" href="/" aria-label={`${BRAND.name} home`} sx={{ color: vt.text, display: 'flex' }}><Wordmark height={20} /></Box>
-        </Stack>
-      </Container>
+      <SiteFooter />
     </Box>
   );
 }

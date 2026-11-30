@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Alert, Box, Button, Card, CardContent, Checkbox, Chip, Divider, FormControl, FormControlLabel, InputLabel, Link, ListSubheader, MenuItem, Radio, RadioGroup,
-  Select, Stack, Switch, Typography,
+  Select, Stack, Switch, TextField, Typography,
 } from '@mui/material';
 import UploadIcon from '@mui/icons-material/UploadFileOutlined';
 import CheckIcon from '@mui/icons-material/CheckCircle';
@@ -11,7 +11,7 @@ import { useOrg } from './OrgShell';
 import { peopleWords } from './membership';
 import { Help, Page, StatTile, errorText, useDialogs, useLoad } from './common';
 import { readFile, type Table as Parsed } from '../importers';
-import { dateOrder, guessColumns, guessType, isBookkeeping, isoDate, lastFirstColumn, personFromRow, splitMany, type Target } from '../../shared/importing';
+import { dateOrder, guessColumns, guessType, isBookkeeping, isoDate, lastFirstColumn, personFromRow, sheetFromPaste, splitMany, type Target } from '../../shared/importing';
 import { FIELD_TYPE_TEXT } from '../format';
 import type { Field, FieldType } from '../../shared/types';
 
@@ -101,6 +101,7 @@ export function Import() {
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [pasted, setPasted] = useState('');
 
   const rows = table?.rows ?? [];
   const column = (c: string) => rows.map((r) => r[c] ?? '');
@@ -141,6 +142,20 @@ export function Import() {
     } finally {
       setBusy(false);
     }
+  }
+
+  /** A pasted list goes through the same matching and review as a file. */
+  function takePasted() {
+    const sheet = sheetFromPaste(pasted);
+    reset();
+    if (sheet.rows.length === 0) { setError('No names or emails found'); return; }
+    const t: Parsed = { ...sheet, skippedAbove: 0, via: 'direct' };
+    const first = guessColumns(t.columns, t.rows, fields);
+    setFile(new File([pasted], 'Your pasted list'));
+    setTable(t);
+    setMap(first);
+    setGuessed(first);
+    setStep('match');
   }
 
   async function check() {
@@ -305,6 +320,11 @@ export function Import() {
                 <Link href="/sample-list.csv" download variant="body2">Download a sample file</Link>
                 <Link component="button" type="button" variant="body2" onClick={() => navigate('../people?add=1', { relative: 'path' })}>Add one person instead</Link>
               </Stack>
+              <Divider sx={{ my: 2.5 }} />
+              <Typography variant="h3" component="h3">Paste a list</Typography>
+              <Help sx={{ mb: 1.5 }}>Copy names and emails from an email's To line, a spreadsheet or a members page.</Help>
+              <TextField multiline minRows={3} maxRows={10} fullWidth label="Names and emails" value={pasted} onChange={(e) => setPasted(e.target.value)} />
+              <Button variant="outlined" sx={{ mt: 1.5 }} disabled={!pasted.trim() || busy} onClick={takePasted}>Use this list</Button>
             </CardContent>
           </Card>
         )}

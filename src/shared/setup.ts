@@ -2,9 +2,10 @@
 // account to its first ask. Each step finishes on its own when the
 // organization's data shows it happened, so nobody ticks a box.
 
-// The order a new organization meets them: who else runs it, then its people,
-// then what it tracks, then its first task and ask.
-export const SETUP_STEPS = ['org', 'admin', 'people', 'details', 'task', 'ask'] as const;
+// The order a new organization meets them: its first task, then its people,
+// then its first ask. Nobody has to move a list before the tool does something
+// for them. What it tracks and who else runs it come last, and can be skipped.
+export const SETUP_STEPS = ['org', 'task', 'people', 'ask', 'details', 'admin'] as const;
 export type SetupStep = (typeof SETUP_STEPS)[number];
 
 /** Steps a person can skip. The rest are the point of the tool. */

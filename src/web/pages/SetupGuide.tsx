@@ -45,17 +45,15 @@ function stepText(key: SetupStep, people: string, tool: string | null): StepText
       };
     case 'people':
       return {
-        title: `Bring in your ${people}`,
-        help: tool === 'A spreadsheet'
-          ? 'Upload your spreadsheet. We match the columns, and you check them before anything saves.'
-          : tool?.startsWith('Paid software')
-            ? 'Export your list from your current tool as CSV or Excel, then upload it here.'
-            : 'Upload a list if you have one, or add people one at a time.',
+        title: `Add your ${people}`,
+        help: tool?.startsWith('Paid software')
+          ? 'Share your join link and people add themselves. Or export your list from your current tool and upload it.'
+          : 'Share your join link and people add themselves. Or upload or paste a list you already have.',
         button: 'Import a list',
         to: 'import',
         second: { button: 'Add one person', to: 'people?add=1' },
         here: [
-          { on: /^import/, help: 'Follow the three steps on this page. Nothing saves until you choose Import.' },
+          { on: /^import/, help: 'Upload a file or paste a list. Nothing saves until you choose Import.' },
           { on: /^people/, help: 'Give a name, and an email or phone so they can be asked.' },
         ],
       };
@@ -106,6 +104,7 @@ export function SetupGuide() {
   const wide = useMediaQuery(theme.breakpoints.up('md'));
   const [picked, setPicked] = useState<SetupStep | null>(null);
   const [listOpen, setListOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const active = !org.sample && me.role !== 'lead';
 
   // Steps finish from the organization's data, so look again after each move.
@@ -127,6 +126,13 @@ export function SetupGuide() {
   const lime = { bgcolor: vt.lime, color: vt.onLime, '&:hover': { bgcolor: '#F2B514' } };
   const ghost = { color: vt.onInk, borderColor: vt.onInk2, '&:hover': { borderColor: vt.onInk, bgcolor: 'rgba(255,255,255,0.08)' } };
   const quiet = { color: vt.onInk2 };
+  // The join link: people add themselves, so nobody has to move a list first.
+  const shareJoin = async () => {
+    if (!org.joinOpen) await api(path(''), { method: 'PATCH', body: { joinOpen: true } }).then(reload);
+    await navigator.clipboard?.writeText(`${window.location.origin}/join/${org.id}`).catch(() => {});
+    setCopied(true);
+  };
+  const canShare = me.role === 'admin' && org.approved;
 
   // Put away: a small button that brings the guide back.
   if (setup.hidden) {
@@ -201,9 +207,12 @@ export function SetupGuide() {
           <>
             {!strip && <Typography component="h2" sx={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: wide ? '1.375rem' : '1.1875rem', letterSpacing: '-0.015em', lineHeight: 1.15, mb: 0.75 }}>{text.title}</Typography>}
             <Help sx={{ color: vt.onInk }}>{here ? here.help : text.help}</Help>
+            {key === 'people' && !here && copied && <Help sx={{ color: vt.lime, mt: 0.75 }}>Link copied. Post it in your group chat or email list, then accept each person on People.</Help>}
+            {key === 'people' && !here && !org.approved && <Help sx={{ color: vt.onInk2, mt: 0.75 }}>Your join link turns on when we approve your organization.</Help>}
             {key === 'ask' && !org.approved && !here && <Help sx={{ color: vt.onInk2, mt: 0.75 }}>Email is off until we approve your organization. Until then, you copy each link.</Help>}
             <Stack direction="row" spacing={1} useFlexGap sx={{ mt: strip ? 1 : 1.75, flexWrap: 'wrap', '&:empty': { display: 'none' } }}>
-              {!here && <Button variant="contained" onClick={() => go(text.to)} sx={lime}>{text.button}</Button>}
+              {key === 'people' && !here && canShare && <Button variant="contained" onClick={shareJoin} sx={lime}>Copy join link</Button>}
+              {!here && <Button variant={key === 'people' && canShare ? 'outlined' : 'contained'} onClick={() => go(text.to)} sx={key === 'people' && canShare ? ghost : lime}>{text.button}</Button>}
               {!here && text.second && <Button variant="outlined" onClick={() => go(text.second!.to)} sx={ghost}>{text.second.button}</Button>}
               {key === 'details' && here && <Button variant="contained" onClick={() => patch({ seen: 'details' }).then(() => go('today'))} sx={lime}>Done</Button>}
               {key && SKIPPABLE.includes(key) && !state?.skipped && <Button onClick={() => { setPicked(null); patch({ skip: key }); }} sx={quiet}>Skip</Button>}

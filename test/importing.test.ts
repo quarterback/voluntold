@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import Papa from 'papaparse';
-import { cleanPhone, dateOrder, findHeaderRow, flipLastFirst, guessColumns, guessType, isoDate, lastFirstColumn, personFromRow, phoneKey, sheetFromMatrix, splitMany } from '../src/shared/importing';
+import { cleanPhone, dateOrder, findHeaderRow, flipLastFirst, guessColumns, guessType, isoDate, lastFirstColumn, personFromRow, phoneKey, sheetFromMatrix, splitMany, sheetFromPaste } from '../src/shared/importing';
 import type { Field } from '../src/shared/types';
 import wildApricot from '../samples/exports/wild-apricot-members.csv?raw';
 import mailchimp from '../samples/exports/mailchimp-subscribed.csv?raw';
@@ -142,5 +142,33 @@ describe('reading cells', () => {
   it('never runs two columns together into one email', () => {
     const map = { a: 'email', b: 'email', n: 'name' };
     expect(personFromRow({ a: 'Home', b: 'sam@example.com', n: 'Sam' }, map).email).toBe('sam@example.com');
+  });
+});
+
+describe('pasted lists', () => {
+  it('reads the To line of an email', () => {
+    const s = sheetFromPaste('Ana Ruiz <ana@example.com>, "Cho, Ben" <ben@example.com>; dev@example.org');
+    expect(s.rows.map((r) => r.Email)).toEqual(['ana@example.com', 'ben@example.com', 'dev@example.org']);
+    expect(s.rows[0].Name).toBe('Ana Ruiz');
+    expect(s.rows[2].Name).toBe('');
+    expect(s.columns).toEqual(['Name', 'Email']);
+  });
+
+  it('reads cells copied from a spreadsheet and skips the column names', () => {
+    const s = sheetFromPaste('Name\tEmail\tPhone\nAna Ruiz\tana@example.com\t(503) 555-0101\nBen Cho\tben@example.com\t');
+    expect(s.skippedAbove).toBe(1);
+    expect(s.columns).toEqual(['Name', 'Email', 'Phone']);
+    expect(s.rows[0]).toMatchObject({ Name: 'Ana Ruiz', Email: 'ana@example.com' });
+    expect(s.rows[0].Phone).toMatch(/503/);
+    expect(s.rows).toHaveLength(2);
+  });
+
+  it('keeps one person on each line, with or without an address', () => {
+    const s = sheetFromPaste('Ana Ruiz ana@example.com\n\nBen Cho 503-555-0102\nDev Okafor');
+    expect(s.rows).toEqual([
+      { Name: 'Ana Ruiz', Email: 'ana@example.com', Phone: '' },
+      { Name: 'Ben Cho', Email: '', Phone: expect.stringMatching(/503/) },
+      { Name: 'Dev Okafor', Email: '', Phone: '' },
+    ]);
   });
 });
