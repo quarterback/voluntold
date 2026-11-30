@@ -57,7 +57,7 @@ export function Alternative({ id }: { id: keyof typeof COMPETITORS }) {
         <Container maxWidth="lg" component="header" sx={{ py: 2.5 }}>
           <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
             <Box component="a" href="/" aria-label={`${BRAND.name} home`} sx={{ color: vt.lime, display: 'flex' }}><Wordmark height={28} /></Box>
-            {!BROWSER_DEMO && <Button variant="contained" onClick={enter} sx={lime}>{enterLabel}</Button>}
+            {!BROWSER_DEMO && <Button onClick={() => navigate(signedIn ? '/start' : '/login')} sx={{ color: vt.onInk, fontWeight: 600 }}>{signedIn ? enterLabel : 'Sign in'}</Button>}
           </Stack>
         </Container>
         <Container maxWidth="lg" sx={{ pt: { xs: 6, md: 10 }, pb: { xs: 8, md: 12 } }}>

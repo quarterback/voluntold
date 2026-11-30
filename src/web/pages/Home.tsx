@@ -40,16 +40,7 @@ export function Home() {
         <Container maxWidth="lg" component="header" sx={{ py: 2.5 }}>
           <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
             <Box sx={{ color: vt.lime }}><Wordmark height={26} /></Box>
-            <Stack direction="row" spacing={1}>
-              {BROWSER_DEMO ? (
-                <Button variant="contained" onClick={demo} sx={lime}>Try the demo</Button>
-              ) : (
-                <>
-                  {!signedIn && <Button onClick={signIn} sx={{ color: vt.onInk }}>Sign in</Button>}
-                  <Button variant="contained" onClick={enter} sx={lime}>{enterLabel}</Button>
-                </>
-              )}
-            </Stack>
+            {!BROWSER_DEMO && <Button onClick={signedIn ? enter : signIn} sx={{ color: vt.onInk, fontWeight: 600 }}>{signedIn ? enterLabel : 'Sign in'}</Button>}
           </Stack>
         </Container>
 
