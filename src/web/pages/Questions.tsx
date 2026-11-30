@@ -15,7 +15,7 @@ export function Questions() {
         <Container maxWidth="lg" component="header" sx={{ py: 2.5 }}>
           <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
             <Box component="a" href="/" aria-label={`${BRAND.name} home`} onClick={(e: React.MouseEvent) => { e.preventDefault(); navigate('/'); }} sx={{ color: vt.lime }}><Wordmark height={26} /></Box>
-            <Button variant="contained" onClick={() => navigate('/')} sx={{ bgcolor: vt.lime, color: vt.onLime, '&:hover': { bgcolor: '#B3E12A' } }}>Back to {BRAND.name}</Button>
+            <Button variant="contained" onClick={() => navigate('/')} sx={{ bgcolor: vt.lime, color: vt.onLime, '&:hover': { bgcolor: '#F2B514' } }}>Back to {BRAND.name}</Button>
           </Stack>
         </Container>
       </Box>

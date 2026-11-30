@@ -38,7 +38,7 @@ export function Alternative({ id }: { id: keyof typeof COMPETITORS }) {
   const demo = () => navigate(BROWSER_DEMO || signedIn ? '/start?demo=1' : '/login?next=' + encodeURIComponent('/start?demo=1'));
   const enter = () => navigate(signedIn ? '/start' : '/signup');
   const enterLabel = signedIn ? `Open ${BRAND.name}` : 'Request free access';
-  const lime = { bgcolor: vt.lime, color: vt.onLime, '&:hover': { bgcolor: '#B3E12A' } };
+  const lime = { bgcolor: vt.lime, color: vt.onLime, '&:hover': { bgcolor: '#F2B514' } };
   const outline = { color: vt.onInk, borderColor: vt.onInk, '&:hover': { borderColor: vt.onInk, bgcolor: 'rgba(255,255,255,0.08)' } };
   const frame = { borderRadius: `${vt.radius}px`, overflow: 'hidden', bgcolor: vt.surface, boxShadow: vt.shadowPop };
   const heading = { fontFamily: FONT_DISPLAY, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.1 };
@@ -63,7 +63,7 @@ export function Alternative({ id }: { id: keyof typeof COMPETITORS }) {
         <Container maxWidth="lg" sx={{ pt: { xs: 6, md: 10 }, pb: { xs: 8, md: 12 } }}>
           <Box sx={{ maxWidth: 780 }}>
             <Typography component="h1" sx={{ ...heading, fontSize: { xs: '2.5rem', md: '4rem' }, letterSpacing: '-0.035em', lineHeight: 0.95, mb: 3 }}>
-              The free <Box component="em" sx={{ fontStyle: 'italic', color: vt.tangerine }}>{c.name}</Box> alternative
+              The free {c.name} alternative
             </Typography>
             {c.intro.map((t, i) => (
               <Typography key={t} sx={{ fontSize: { xs: '1.0625rem', md: '1.25rem' }, color: vt.onInk2, fontWeight: 500, lineHeight: 1.55, maxWidth: 620, mb: i === c.intro.length - 1 ? 4 : 1.5 }}>{t}</Typography>

@@ -24,10 +24,10 @@ export function Home() {
   const enterLabel = signedIn ? `Open ${BRAND.name}` : 'Request free access';
   const signIn = () => navigate('/login');
 
-  const lime = { bgcolor: vt.lime, color: vt.onLime, '&:hover': { bgcolor: '#B3E12A' } };
-  const inkButton = { bgcolor: vt.ink, color: vt.onInk, '&:hover': { bgcolor: '#2A2550' } };
+  const lime = { bgcolor: vt.lime, color: vt.onLime, '&:hover': { bgcolor: '#F2B514' } };
+  const inkButton = { bgcolor: vt.ink, color: vt.onInk, '&:hover': { bgcolor: '#171A8A' } };
   const outlineOnInk = { color: vt.onInk, borderColor: vt.onInk, '&:hover': { borderColor: vt.onInk, bgcolor: 'rgba(255,255,255,0.08)' } };
-  const outlineOnLime = { color: vt.ink, borderColor: vt.ink, '&:hover': { borderColor: vt.ink, bgcolor: 'rgba(20,17,43,0.06)' } };
+  const outlineOnLime = { color: vt.ink, borderColor: vt.ink, '&:hover': { borderColor: vt.ink, bgcolor: 'rgba(30,34,170,0.06)' } };
   const display = { fontFamily: FONT_DISPLAY, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 0.95 };
   const h2 = { ...display, fontSize: { xs: '2.25rem', md: '3.5rem' }, mb: 3 };
   const body = { fontSize: { xs: '1.0625rem', md: '1.25rem' }, lineHeight: 1.55, fontWeight: 500 };
@@ -49,7 +49,7 @@ export function Home() {
             <Box>
               <Typography component="h1" sx={{ ...display, fontSize: { xs: '3.25rem', sm: '4.75rem', md: '5.75rem', lg: '6.5rem' }, letterSpacing: '-0.045em', lineHeight: 0.88, mb: 4, whiteSpace: 'nowrap' }}>
                 Activate<Box component="br" />
-                <Box component="em" sx={{ fontStyle: 'italic', color: vt.lime }}>your members.</Box>
+                your members.
               </Typography>
               <Typography sx={{ ...body, fontSize: { xs: '1.125rem', md: '1.375rem' }, color: vt.onInk, maxWidth: 560, mb: 4 }}>
                 {`${BRAND.name} is free software that helps organizations find the work, mobilize their people on short notice and keep their records in one place.`}
@@ -89,7 +89,7 @@ export function Home() {
       <Box sx={{ bgcolor: vt.lime, color: vt.ink }}>
         <Container maxWidth="lg" sx={{ py: { xs: 10, md: 16 } }}>
           <Typography component="h2" sx={{ ...display, fontSize: { xs: '3rem', md: '5.5rem' }, letterSpacing: '-0.045em', lineHeight: 0.9, mb: 3, maxWidth: 900 }}>
-            Put your list <Box component="em" sx={{ fontStyle: 'italic' }}>to work.</Box>
+            Put your list to work.
           </Typography>
           <Typography sx={{ ...body, mb: 4, maxWidth: 520 }}>{BROWSER_DEMO ? 'Pick a sample organization and follow the guide through every feature.' : 'Request access now, or try it first with sample data.'}</Typography>
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
