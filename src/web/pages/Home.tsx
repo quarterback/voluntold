@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { Wordmark } from '../Wordmark';
+import { SiteFooter } from '../SiteFooter';
 import { FONT_DISPLAY } from '../theme';
 import { BROWSER_DEMO } from '../demoMode';
 import { BRAND } from '../../shared/brand';
@@ -98,15 +99,7 @@ export function Home() {
         </Container>
       </Box>
 
-      <Box sx={{ bgcolor: vt.ink, color: vt.onInk }}>
-        <Container maxWidth="lg" component="footer" sx={{ py: 4 }}>
-          <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-            <Box sx={{ color: vt.lime }}><Wordmark height={20} /></Box>
-            <Button size="small" onClick={() => navigate('/questions')} sx={{ color: vt.onInk, ml: 'auto', mr: 1 }}>Questions</Button>
-            {!BROWSER_DEMO && <Button size="small" onClick={signedIn ? enter : signIn} sx={{ color: vt.onInk }}>{signedIn ? enterLabel : 'Sign in'}</Button>}
-          </Stack>
-        </Container>
-      </Box>
+      <SiteFooter />
     </Box>
   );
 }

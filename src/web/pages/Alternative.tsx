@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Box, Button, Container, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { Wordmark } from '../Wordmark';
+import { SiteFooter } from '../SiteFooter';
 import { FONT_DISPLAY } from '../theme';
 import { BROWSER_DEMO } from '../demoMode';
 import { BRAND } from '../../shared/brand';
@@ -121,11 +122,7 @@ export function Alternative({ id }: { id: keyof typeof COMPETITORS }) {
         </Box>
       </Container>
 
-      <Container maxWidth="lg" component="footer" sx={{ py: 3 }}>
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ alignItems: { sm: 'center' }, justifyContent: 'space-between' }}>
-          <Box component="a" href="/" aria-label={`${BRAND.name} home`} sx={{ color: vt.text, display: 'flex' }}><Wordmark height={20} /></Box>
-        </Stack>
-      </Container>
+      <SiteFooter />
     </Box>
   );
 }

@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { Wordmark } from '../Wordmark';
+import { SiteFooter } from '../SiteFooter';
 import { FONT_DISPLAY } from '../theme';
 import { BRAND } from '../../shared/brand';
 
@@ -30,6 +31,7 @@ export function Questions() {
           ))}
         </Stack>
       </Container>
+      <SiteFooter />
     </Box>
   );
 }

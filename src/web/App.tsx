@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { Home } from './pages/Home';
 import { Questions } from './pages/Questions';
 import { Alternative } from './pages/Alternative';
+import { Privacy, Terms } from './pages/Legal';
 import { Login } from './pages/Login';
 import { Start } from './pages/Start';
 import { Signup } from './pages/Signup';
@@ -36,6 +37,8 @@ export function App() {
       <Route path="/me" element={<VolunteerPage />} />
       <Route path="/" element={<Home />} />
       <Route path="/questions" element={<Questions />} />
+      <Route path="/privacy" element={<Privacy />} />
+      <Route path="/terms" element={<Terms />} />
       <Route path="/wildapricot-alternative" element={<Alternative id="wildapricot" />} />
       <Route path="/galaxy-digital-alternative" element={<Alternative id="galaxy" />} />
       <Route path="/start" element={<Start />} />

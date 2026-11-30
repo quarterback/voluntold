@@ -73,7 +73,8 @@ ${categories.length ? `<label>Category<select name="category" style="${input}"><
 <label style="display:flex;gap:8px;margin:4px 0"><input type="checkbox" name="adult" required> I'm 18 or older</label>
 <label style="display:flex;gap:8px;margin:4px 0 16px"><input type="checkbox" name="consent" required> ${escapeHtml(String(org.name))} can contact me by email</label>
 <button type="submit" style="font:inherit;font-weight:600;padding:12px 20px;border-radius:999px;border:0;background:var(--accent);color:#fff">Apply</button>
-</form>`;
+</form>
+<p style="margin-top:16px;font-size:14px"><a href="/privacy">Privacy</a></p>`;
 }
 
 joinRoute.get('/:orgId', async (c) => {
