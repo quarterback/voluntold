@@ -127,12 +127,12 @@ const PILLARS = [
   {
     title: 'Hours, dues and records in one place',
     lines: [`${BRAND.name} logs hours when a shift ends. Dues, renewals and the other details you now keep in spreadsheets sit on each person's record, and a report shows who owes dues.`],
-    img: '/screens/roster.png', alt: "The people list for a coaches association, with each member's category",
+    img: '/screens/roster.png', alt: "The people list for a design association: two applications waiting, then members with their category",
   },
   {
     title: 'Keep everything when leadership turns over',
     lines: ['When officers change, the new ones get the notes, open work and history the last ones left. You can export all of it at any time.'],
-    img: '/screens/roles.png', alt: 'The Roles screen, with who holds each position and when their term ends',
+    img: '/screens/roles.png', alt: 'The Roles screen: a vacant mentorship lead, a treasurer term ending soon, and who holds each other position until when',
   },
 ];
 
