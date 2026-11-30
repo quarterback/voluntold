@@ -124,7 +124,7 @@ export function SetupGuide() {
   const words = peopleWords(org.peopleWord);
   const patch = (body: unknown) => api(path('/setup'), { method: 'PATCH', body }).then(reload);
   const go = (to: string) => navigate(`/o/${org.id}/${to}`);
-  const lime = { bgcolor: vt.lime, color: vt.onLime, '&:hover': { bgcolor: '#B3E12A' } };
+  const lime = { bgcolor: vt.lime, color: vt.onLime, '&:hover': { bgcolor: '#F2B514' } };
   const ghost = { color: vt.onInk, borderColor: vt.onInk2, '&:hover': { borderColor: vt.onInk, bgcolor: 'rgba(255,255,255,0.08)' } };
   const quiet = { color: vt.onInk2 };
 

@@ -15,7 +15,7 @@ export function Questions() {
         <Container maxWidth="lg" component="header" sx={{ py: 2.5 }}>
           <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
             <Box component="a" href="/" aria-label={`${BRAND.name} home`} onClick={(e: React.MouseEvent) => { e.preventDefault(); navigate('/'); }} sx={{ color: vt.lime }}><Wordmark height={26} /></Box>
-            <Button variant="contained" onClick={() => navigate('/')} sx={{ bgcolor: vt.lime, color: vt.onLime, '&:hover': { bgcolor: '#B3E12A' } }}>Back to {BRAND.name}</Button>
+            <Button variant="contained" onClick={() => navigate('/')} sx={{ bgcolor: vt.lime, color: vt.onLime, '&:hover': { bgcolor: '#F2B514' } }}>Back to {BRAND.name}</Button>
           </Stack>
         </Container>
       </Box>
@@ -25,7 +25,7 @@ export function Questions() {
           {QUESTIONS.map((q) => (
             <Box key={q.q}>
               <Typography component="h2" sx={{ fontWeight: 600, fontSize: '1.25rem', mb: 0.5 }}>{q.q}</Typography>
-              {q.a.map((t) => <Typography key={t} sx={{ color: vt.text2, fontSize: '1.0625rem' }}>{t}</Typography>)}
+              {q.a.map((t) => <Typography key={t} sx={{ color: vt.text2, fontSize: '1.0625rem', fontWeight: 500, lineHeight: 1.55 }}>{t}</Typography>)}
             </Box>
           ))}
         </Stack>
@@ -35,7 +35,7 @@ export function Questions() {
 }
 
 const QUESTIONS = [
-  { q: 'What does it cost?', a: ["It's free, with unlimited members. Request access and we'll set you up."] },
+  { q: 'What does it cost?', a: ["Nothing. Request access and we'll set you up."] },
   { q: 'Who is it for?', a: ['Associations, clubs, nonprofits and community groups whose members are adults.'] },
   { q: 'Do our members need to pay dues?', a: ['No. Renewals and dues are off until you turn them on.'] },
   { q: 'What happens when a board member steps down?', a: ['Their role keeps its responsibilities, handoff notes and open tasks. The next person sees what they inherit.'] },

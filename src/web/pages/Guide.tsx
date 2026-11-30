@@ -261,7 +261,7 @@ export function Guide() {
   if (!org.sample) return null;
   const stop = STOPS[Math.min(state.stop, STOPS.length - 1)];
   const sample = sampleKind(org.sampleKind);
-  const lime = { bgcolor: vt.lime, color: vt.onLime, '&:hover': { bgcolor: '#B3E12A' } };
+  const lime = { bgcolor: vt.lime, color: vt.onLime, '&:hover': { bgcolor: '#F2B514' } };
   const ghost = { color: vt.onInk, borderColor: vt.onInk2, '&:hover': { borderColor: vt.onInk, bgcolor: 'rgba(255,255,255,0.08)' } };
 
   async function openVolunteer() {

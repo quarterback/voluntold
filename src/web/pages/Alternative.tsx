@@ -38,7 +38,7 @@ export function Alternative({ id }: { id: keyof typeof COMPETITORS }) {
   const demo = () => navigate(BROWSER_DEMO || signedIn ? '/start?demo=1' : '/login?next=' + encodeURIComponent('/start?demo=1'));
   const enter = () => navigate(signedIn ? '/start' : '/signup');
   const enterLabel = signedIn ? `Open ${BRAND.name}` : 'Request free access';
-  const lime = { bgcolor: vt.lime, color: vt.onLime, '&:hover': { bgcolor: '#B3E12A' } };
+  const lime = { bgcolor: vt.lime, color: vt.onLime, '&:hover': { bgcolor: '#F2B514' } };
   const outline = { color: vt.onInk, borderColor: vt.onInk, '&:hover': { borderColor: vt.onInk, bgcolor: 'rgba(255,255,255,0.08)' } };
   const frame = { borderRadius: `${vt.radius}px`, overflow: 'hidden', bgcolor: vt.surface, boxShadow: vt.shadowPop };
   const heading = { fontFamily: FONT_DISPLAY, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.1 };
@@ -57,16 +57,16 @@ export function Alternative({ id }: { id: keyof typeof COMPETITORS }) {
         <Container maxWidth="lg" component="header" sx={{ py: 2.5 }}>
           <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
             <Box component="a" href="/" aria-label={`${BRAND.name} home`} sx={{ color: vt.lime, display: 'flex' }}><Wordmark height={28} /></Box>
-            {!BROWSER_DEMO && <Button variant="contained" onClick={enter} sx={lime}>{enterLabel}</Button>}
+            {!BROWSER_DEMO && <Button onClick={() => navigate(signedIn ? '/start' : '/login')} sx={{ color: vt.onInk, fontWeight: 600 }}>{signedIn ? enterLabel : 'Sign in'}</Button>}
           </Stack>
         </Container>
         <Container maxWidth="lg" sx={{ pt: { xs: 6, md: 10 }, pb: { xs: 8, md: 12 } }}>
           <Box sx={{ maxWidth: 780 }}>
             <Typography component="h1" sx={{ ...heading, fontSize: { xs: '2.5rem', md: '4rem' }, letterSpacing: '-0.035em', lineHeight: 0.95, mb: 3 }}>
-              The free <Box component="em" sx={{ fontStyle: 'italic', color: vt.tangerine }}>{c.name}</Box> alternative
+              The free {c.name} alternative
             </Typography>
             {c.intro.map((t, i) => (
-              <Typography key={t} sx={{ fontSize: { xs: '1.0625rem', md: '1.25rem' }, color: vt.onInk2, maxWidth: 620, mb: i === c.intro.length - 1 ? 4 : 1.5 }}>{t}</Typography>
+              <Typography key={t} sx={{ fontSize: { xs: '1.0625rem', md: '1.25rem' }, color: vt.onInk2, fontWeight: 500, lineHeight: 1.55, maxWidth: 620, mb: i === c.intro.length - 1 ? 4 : 1.5 }}>{t}</Typography>
             ))}
             {buttons}
           </Box>
@@ -108,15 +108,14 @@ export function Alternative({ id }: { id: keyof typeof COMPETITORS }) {
 
         <Box sx={{ ...section, maxWidth: 760 }}>
           <Typography component="h2" sx={h2}>Moving from {c.name}</Typography>
-          <Box component="ol" sx={{ pl: 3, m: 0, '& li': { mb: 1.5, color: vt.text2, fontSize: '1.0625rem' } }}>
+          <Box component="ol" sx={{ pl: 3, m: 0, '& li': { mb: 1.5, color: vt.text2, fontSize: '1.0625rem', fontWeight: 500, lineHeight: 1.55 } }}>
             {c.migrate.map((t) => <li key={t}>{t}</li>)}
           </Box>
         </Box>
 
 
         <Box sx={{ ...frame, bgcolor: vt.ink, color: vt.onInk, textAlign: 'center', p: { xs: 4, md: 8 }, mb: { xs: 6, md: 10 } }}>
-          <Typography component="h2" sx={{ ...heading, fontSize: { xs: '1.75rem', md: '2.25rem' }, mb: 1.5 }}>{BRAND.tagline}</Typography>
-          <Typography sx={{ color: vt.onInk2, mb: 3, maxWidth: 480, mx: 'auto' }}>Request access now, or try it first with sample data.</Typography>
+          <Typography component="h2" sx={{ ...heading, fontSize: { xs: '1.75rem', md: '2.25rem' }, mb: 3 }}>{BRAND.tagline}</Typography>
           <Box sx={{ display: 'flex', justifyContent: 'center' }}>{buttons}</Box>
         </Box>
       </Container>
@@ -139,7 +138,7 @@ function PriceCard({ name, price, unit, lines, highlight }: { name: string; pric
         {price} <Box component="span" sx={{ fontSize: '1.125rem', fontWeight: 600, fontFamily: 'inherit' }}>{unit}</Box>
       </Typography>
       <Box sx={{ mt: 2 }}>
-        {lines.map((t) => <Typography key={t} sx={{ color: highlight ? vt.onInk2 : vt.text2 }}>{t}</Typography>)}
+        {lines.map((t) => <Typography key={t} sx={{ color: highlight ? vt.onInk2 : vt.text2, fontWeight: 500 }}>{t}</Typography>)}
       </Box>
     </Box>
   );
@@ -151,13 +150,12 @@ export const COMPETITORS = {
   // Price from wildapricot.com/pricing, checked November 27, 2026.
   wildapricot: {
     name: 'WildApricot',
-    intro: ['Keep your roster, renewals, roles and member email in one place.', `${BRAND.name} is free for any number of members. Your bill stays at zero as you grow.`],
+    intro: ['Keep your roster, renewals, roles and member email in one place. Your bill stays at zero as your list grows.'],
     costHeading: 'What a growing list costs',
     price: { price: '$66', unit: 'a month', lines: ['For up to 100 contacts, billed monthly.', 'The price goes up as your contact count grows.'] },
-    ours: { ...FREE, lines: ['For any number of members.', 'Every feature is included.'] },
+    ours: { ...FREE, lines: ['Every feature, at any size.'] },
     compare: [
       ['Price', '$66 a month for 100 contacts', 'Free'],
-      ['As your list grows', 'Price goes up with every tier', 'Still free'],
       ['Member roster and custom fields', 'Yes', 'Yes'],
       ['Renewal reminders', 'Yes', 'Automatic or one click'],
       ['Application page', 'Yes', 'Yes, you approve each applicant'],
@@ -177,10 +175,10 @@ export const COMPETITORS = {
   // membership renewals, dues or board terms on its product pages.
   galaxy: {
     name: 'Galaxy Digital',
-    intro: ['Run your volunteers and your members from one roster.', `${BRAND.name} is free. Request access today and skip the sales demo.`],
+    intro: ['Run your volunteers and your members from one roster, and skip the sales demo.'],
     costHeading: 'What it takes to start',
-    price: { price: 'Quote', unit: '', lines: ['Custom price after a sales demo.', 'No price on the website.'] },
-    ours: { ...FREE, lines: ['For any number of people.', 'Request access and start today.'] },
+    price: { price: 'Quote', unit: '', lines: ['Custom price after a sales demo.'] },
+    ours: { ...FREE, lines: ['Every feature, at any size.'] },
     compare: [
       ['Price', 'Custom quote', 'Free'],
       ['Getting started', 'Book a sales demo', 'Request access online'],

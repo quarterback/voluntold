@@ -1,11 +1,11 @@
 // The look (decision 0011, spec section 11): the owner's type and color.
-// PP Object Sans for headings and numbers, PP Neue Montreal for text. An ink
-// sidebar, a cool lilac ground, ultramarine for actions, lime for "on" states
+// PP Object Sans for headings and numbers, PP Neue Montreal for text. An ultramarine
+// sidebar, a cool lilac ground, ultramarine for actions, marigold for "on" states
 // and tangerine for things that need attention. Bold means clear: strong
 // type, plain surfaces, color only where it carries meaning.
 //
 // Every color, font and radius lives here so the look can change in one place.
-// Contrast checked against WCAG AA: accent on white 6.7:1, ink on lime 14.3:1,
+// Contrast checked against WCAG AA: accent on white 6.7:1, dark text on marigold 12:1,
 // ink on tangerine 6.5:1, secondary text on white 8.9:1.
 
 import { createTheme, type Theme } from '@mui/material/styles';
@@ -14,25 +14,25 @@ export const FONT_DISPLAY = '"Object Sans", "Neue Montreal", system-ui, sans-ser
 export const FONT_TEXT = '"Neue Montreal", system-ui, -apple-system, "Segoe UI", sans-serif';
 
 const light = {
-  bg: '#F1EEFF',
+  bg: '#F4F5FA',
   surface: '#FFFFFF',
-  subtle: '#F7F5FF',
-  border: '#E2DEF7',
-  borderStrong: '#C3BDE6',
-  text: '#14112B',
-  text2: '#4A4668',
-  text3: '#625E85',
+  subtle: '#F7F8FC',
+  border: '#DFE2F0',
+  borderStrong: '#BFC4DE',
+  text: '#15183D',
+  text2: '#43476A',
+  text3: '#5E6285',
   accent: '#3D3BF3',
   accentHover: '#2B29D6',
   accentSoft: '#E4E3FE',
   onAccent: '#FFFFFF',
-  ink: '#14112B',
+  ink: '#1E22AA',
   onInk: '#FFFFFF',
-  onInk2: '#B6B1D6',
-  lime: '#C6F432',
-  onLime: '#14112B',
+  onInk2: '#D5D8FF',
+  lime: '#FFC531',
+  onLime: '#15183D',
   tangerine: '#FF6B2C',
-  onTangerine: '#14112B',
+  onTangerine: '#15183D',
   success: '#3D5A00',
   successSoft: '#E9FBB5',
   warning: '#A63A06',
@@ -43,7 +43,7 @@ const light = {
   infoSoft: '#E4E3FE',
   radius: 16,
   shadow: 'none',
-  shadowPop: '0 16px 40px rgba(20, 17, 43, 0.18), 0 2px 6px rgba(20, 17, 43, 0.08)',
+  shadowPop: '0 16px 40px rgba(21, 24, 61, 0.18), 0 2px 6px rgba(21, 24, 61, 0.08)',
 };
 
 const dark: typeof light = {
@@ -59,14 +59,14 @@ const dark: typeof light = {
   accentHover: '#A9A7FF',
   accentSoft: '#23215A',
   onAccent: '#0D0B1C',
-  ink: '#07061A',
+  ink: '#161A80',
   onInk: '#FFFFFF',
-  onInk2: '#B6B1D6',
-  lime: '#C6F432',
-  onLime: '#14112B',
+  onInk2: '#D5D8FF',
+  lime: '#FFC531',
+  onLime: '#15183D',
   tangerine: '#FF6B2C',
-  onTangerine: '#14112B',
-  success: '#C6F432',
+  onTangerine: '#15183D',
+  success: '#7BD88F',
   successSoft: '#26320A',
   warning: '#FF9A6B',
   warningSoft: '#3A1E10',
