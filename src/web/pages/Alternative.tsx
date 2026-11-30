@@ -66,7 +66,7 @@ export function Alternative({ id }: { id: keyof typeof COMPETITORS }) {
               The free <Box component="em" sx={{ fontStyle: 'italic', color: vt.tangerine }}>{c.name}</Box> alternative
             </Typography>
             {c.intro.map((t, i) => (
-              <Typography key={t} sx={{ fontSize: { xs: '1.0625rem', md: '1.25rem' }, color: vt.onInk2, maxWidth: 620, mb: i === c.intro.length - 1 ? 4 : 1.5 }}>{t}</Typography>
+              <Typography key={t} sx={{ fontSize: { xs: '1.0625rem', md: '1.25rem' }, color: vt.onInk2, fontWeight: 500, lineHeight: 1.55, maxWidth: 620, mb: i === c.intro.length - 1 ? 4 : 1.5 }}>{t}</Typography>
             ))}
             {buttons}
           </Box>
@@ -108,7 +108,7 @@ export function Alternative({ id }: { id: keyof typeof COMPETITORS }) {
 
         <Box sx={{ ...section, maxWidth: 760 }}>
           <Typography component="h2" sx={h2}>Moving from {c.name}</Typography>
-          <Box component="ol" sx={{ pl: 3, m: 0, '& li': { mb: 1.5, color: vt.text2, fontSize: '1.0625rem' } }}>
+          <Box component="ol" sx={{ pl: 3, m: 0, '& li': { mb: 1.5, color: vt.text2, fontSize: '1.0625rem', fontWeight: 500, lineHeight: 1.55 } }}>
             {c.migrate.map((t) => <li key={t}>{t}</li>)}
           </Box>
         </Box>
@@ -116,7 +116,7 @@ export function Alternative({ id }: { id: keyof typeof COMPETITORS }) {
 
         <Box sx={{ ...frame, bgcolor: vt.ink, color: vt.onInk, textAlign: 'center', p: { xs: 4, md: 8 }, mb: { xs: 6, md: 10 } }}>
           <Typography component="h2" sx={{ ...heading, fontSize: { xs: '1.75rem', md: '2.25rem' }, mb: 1.5 }}>{BRAND.tagline}</Typography>
-          <Typography sx={{ color: vt.onInk2, mb: 3, maxWidth: 480, mx: 'auto' }}>Request access now, or try it first with sample data.</Typography>
+          <Typography sx={{ color: vt.onInk2, fontWeight: 500, mb: 3, maxWidth: 480, mx: 'auto' }}>Request access now, or try it first with sample data.</Typography>
           <Box sx={{ display: 'flex', justifyContent: 'center' }}>{buttons}</Box>
         </Box>
       </Container>
@@ -139,7 +139,7 @@ function PriceCard({ name, price, unit, lines, highlight }: { name: string; pric
         {price} <Box component="span" sx={{ fontSize: '1.125rem', fontWeight: 600, fontFamily: 'inherit' }}>{unit}</Box>
       </Typography>
       <Box sx={{ mt: 2 }}>
-        {lines.map((t) => <Typography key={t} sx={{ color: highlight ? vt.onInk2 : vt.text2 }}>{t}</Typography>)}
+        {lines.map((t) => <Typography key={t} sx={{ color: highlight ? vt.onInk2 : vt.text2, fontWeight: 500 }}>{t}</Typography>)}
       </Box>
     </Box>
   );

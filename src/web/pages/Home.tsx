@@ -30,7 +30,7 @@ export function Home() {
   const outlineOnLime = { color: vt.ink, borderColor: vt.ink, '&:hover': { borderColor: vt.ink, bgcolor: 'rgba(20,17,43,0.06)' } };
   const display = { fontFamily: FONT_DISPLAY, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 0.95 };
   const h2 = { ...display, fontSize: { xs: '2.25rem', md: '3.5rem' }, mb: 3 };
-  const body = { fontSize: { xs: '1.0625rem', md: '1.25rem' }, lineHeight: 1.5 };
+  const body = { fontSize: { xs: '1.0625rem', md: '1.25rem' }, lineHeight: 1.55, fontWeight: 500 };
   const shot = { borderRadius: `${vt.radius}px`, overflow: 'hidden', bgcolor: vt.surface, boxShadow: vt.shadowPop };
   const gap = { xs: 10, md: 18 };
 
@@ -58,7 +58,7 @@ export function Home() {
                 {!BROWSER_DEMO && <Button variant="contained" size="large" onClick={enter} sx={lime}>{enterLabel}</Button>}
                 <Button variant={BROWSER_DEMO ? 'contained' : 'outlined'} size="large" onClick={demo} sx={BROWSER_DEMO ? lime : outlineOnInk}>Try the demo</Button>
               </Stack>
-              {!BROWSER_DEMO && <Typography sx={{ color: vt.onInk2, mt: 2, fontSize: '0.9375rem' }}>It's free for any organization, with no limit on people.</Typography>}
+              {!BROWSER_DEMO && <Typography sx={{ color: vt.onInk2, mt: 2, fontSize: '0.9375rem', fontWeight: 500 }}>It's free for any organization, with no limit on people.</Typography>}
             </Box>
             <Box sx={{ display: 'flex', justifyContent: { xs: 'center', md: 'flex-end' } }}>
               <Box sx={{ width: { xs: 280, md: 340 }, borderRadius: '28px', overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,0.45)', transform: { md: 'rotate(3deg)' }, border: `6px solid ${vt.lime}` }}>
@@ -143,7 +143,7 @@ function Feature({ n, title, lines, img, alt, phone, flip }: { n?: number; title
       <Box sx={{ order: { md: flip ? 2 : 1 } }}>
         {n && <Typography aria-hidden sx={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: { xs: '4.5rem', md: '6rem' }, color: vt.tangerine, letterSpacing: '-0.04em', lineHeight: 0.8, mb: 2 }}>{n}</Typography>}
         <Typography component="h2" sx={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: { xs: '2rem', md: '2.75rem' }, letterSpacing: '-0.03em', lineHeight: 0.95, mb: 2.5 }}>{title}</Typography>
-        {lines.map((t) => <Typography key={t} sx={{ color: vt.text2, fontSize: { xs: '1.0625rem', md: '1.1875rem' }, mb: 1 }}>{t}</Typography>)}
+        {lines.map((t) => <Typography key={t} sx={{ color: vt.text2, fontSize: { xs: '1.0625rem', md: '1.1875rem' }, lineHeight: 1.55, fontWeight: 500, mb: 1 }}>{t}</Typography>)}
       </Box>
       <Box sx={{ order: { md: flip ? 1 : 2 }, display: 'flex', justifyContent: 'center' }}>
         <Box sx={{ borderRadius: `${vt.radius}px`, overflow: 'hidden', bgcolor: vt.surface, boxShadow: vt.shadowPop, width: phone ? 320 : '100%', maxWidth: '100%' }}>

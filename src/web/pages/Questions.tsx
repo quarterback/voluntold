@@ -25,7 +25,7 @@ export function Questions() {
           {QUESTIONS.map((q) => (
             <Box key={q.q}>
               <Typography component="h2" sx={{ fontWeight: 600, fontSize: '1.25rem', mb: 0.5 }}>{q.q}</Typography>
-              {q.a.map((t) => <Typography key={t} sx={{ color: vt.text2, fontSize: '1.0625rem' }}>{t}</Typography>)}
+              {q.a.map((t) => <Typography key={t} sx={{ color: vt.text2, fontSize: '1.0625rem', fontWeight: 500, lineHeight: 1.55 }}>{t}</Typography>)}
             </Box>
           ))}
         </Stack>
