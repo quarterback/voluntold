@@ -13,7 +13,8 @@ On November 28 the owner decided to drop ManyArms because it is too close to Man
 - **Owner:** the product is Zeroback.
 - **Owner:** the tagline is "Activate your members," from the owner's own example. The line under it says what the tool does: "Zeroback is free software that helps organizations find the work, mobilize their people on short notice and keep their records in one place." A first tagline, "Everyone gets the ball," was dropped on November 29 after the owner said it was sports language that means nothing to people.
 - **Agent:** the description is "Free software that gets every volunteer and member into real work, starting with whoever has waited longest."
-- **Agent:** the wordmark is drawn from PP Object Sans Heavy, already in `public/fonts`, with -0.02em tracking. The favicon is the Z, lime on ink.
+- **Owner:** the wordmark spells it Zerøback, with the Nordic slashed o for the zero, and the logo is the ø on its own. The name in text stays Zeroback.
+- **Agent:** the wordmark is drawn from PP Object Sans Heavy, already in `public/fonts`, with -0.02em tracking. The favicon, app icons and LinkedIn logo are the ø, lime on ink.
 - **Agent:** the product page leads with activation: the hero shows who gets asked next, and "How it works" adds a step for first tasks. The roster and roles features stay, after the volunteer's phone page.
 - **Owner:** bought zeroback.app on November 29, 2026.
 - **Agent:** zeroback.app is the product and demo.zeroback.app the demo. manyarms.app and demo.manyarms.app stay routed so old links work. The D1 database keeps the name manyarms.
