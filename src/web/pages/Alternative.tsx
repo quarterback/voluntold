@@ -115,7 +115,7 @@ export function Alternative({ id }: { id: keyof typeof COMPETITORS }) {
 
 
         <Box sx={{ ...frame, bgcolor: vt.ink, color: vt.onInk, textAlign: 'center', p: { xs: 4, md: 8 }, mb: { xs: 6, md: 10 } }}>
-          <Typography component="h2" sx={{ ...heading, fontSize: { xs: '1.75rem', md: '2.25rem' }, mb: 1.5 }}>Put your membership to work</Typography>
+          <Typography component="h2" sx={{ ...heading, fontSize: { xs: '1.75rem', md: '2.25rem' }, mb: 1.5 }}>{BRAND.tagline}</Typography>
           <Typography sx={{ color: vt.onInk2, mb: 3, maxWidth: 480, mx: 'auto' }}>Request access now, or try it first with sample data.</Typography>
           <Box sx={{ display: 'flex', justifyContent: 'center' }}>{buttons}</Box>
         </Box>
