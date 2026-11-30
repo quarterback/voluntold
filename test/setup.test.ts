@@ -6,20 +6,22 @@ describe('setup guide', () => {
   it('starts with the organization done and finishes steps from real data', async () => {
     const org = await newOrg();
     const start = (await org.client.get(org.api(''))).body.setup;
-    expect(start).toMatchObject({ done: 1, total: 6, finished: false, hidden: false, next: 'admin' });
-    expect(start.steps.map((s: any) => s.key)).toEqual(['org', 'admin', 'people', 'details', 'task', 'ask']);
+    expect(start).toMatchObject({ done: 1, total: 6, finished: false, hidden: false, next: 'task' });
+    expect(start.steps.map((s: any) => s.key)).toEqual(['org', 'task', 'people', 'ask', 'details', 'admin']);
 
-    await org.client.post(org.api('/members'), { email: uniqueEmail('second'), role: 'admin' });
+    // The first task comes before anyone is added, so a new group gets something back first.
+    await newTask(org);
     expect((await org.client.get(org.api(''))).body.setup).toMatchObject({ done: 2, next: 'people' });
 
     await addVolunteer(org, 'Sam Okafor');
-    expect((await org.client.get(org.api(''))).body.setup).toMatchObject({ done: 3, next: 'details' });
+    expect((await org.client.get(org.api(''))).body.setup).toMatchObject({ done: 3, next: 'ask' });
 
-    // Checking the fields is the only step with nothing to count. The person says when it's done.
+    await org.client.patch(org.api('/setup'), { skip: 'details' });
+    expect((await org.client.get(org.api(''))).body.setup).toMatchObject({ done: 3, next: 'ask' });
+
+    // Checking the fields has nothing to count. The person says when it's done.
     await org.client.patch(org.api('/setup'), { seen: 'details' });
-    expect((await org.client.get(org.api(''))).body.setup).toMatchObject({ done: 4, next: 'task' });
-
-    await newTask(org);
+    await org.client.post(org.api('/members'), { email: uniqueEmail('second'), role: 'admin' });
     expect((await org.client.get(org.api(''))).body.setup).toMatchObject({ done: 5, next: 'ask' });
   });
 
@@ -43,7 +45,8 @@ describe('setup guide', () => {
   it('is finished when every step is done or skipped', () => {
     const all = setupState({ people: 3, tasks: 1, asks: 2, admins: 1 }, { skipped: ['admin', 'details'] });
     expect(all).toMatchObject({ done: 4, finished: true, next: null });
-    expect(setupState({ people: 0, tasks: 0, asks: 0, admins: 1 }, { skipped: ['admin'] }).next).toBe('people');
+    expect(setupState({ people: 0, tasks: 0, asks: 0, admins: 1 }, { skipped: ['admin'] }).next).toBe('task');
+    expect(setupState({ people: 0, tasks: 1, asks: 0, admins: 1 }, {}).next).toBe('people');
   });
 
   it('saves what the organization calls its people at sign-up', async () => {

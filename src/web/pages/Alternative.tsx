@@ -111,6 +111,7 @@ export function Alternative({ id }: { id: keyof typeof COMPETITORS }) {
           <Box component="ol" sx={{ pl: 3, m: 0, '& li': { mb: 1.5, color: vt.text2, fontSize: '1.0625rem', fontWeight: 500, lineHeight: 1.55 } }}>
             {c.migrate.map((t) => <li key={t}>{t}</li>)}
           </Box>
+          <Typography sx={{ color: vt.text2, fontSize: '1.0625rem', fontWeight: 500, lineHeight: 1.55, mt: 2 }}>Or skip the export. Share your join link and people add themselves.</Typography>
         </Box>
 
 

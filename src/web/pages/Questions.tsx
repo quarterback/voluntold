@@ -40,7 +40,8 @@ const QUESTIONS = [
   { q: 'Do our members need to pay dues?', a: ['No. Renewals and dues are off until you turn them on.'] },
   { q: 'What happens when a board member steps down?', a: ['Their role keeps its responsibilities, handoff notes and open tasks. The next person sees what they inherit.'] },
   { q: 'Can people apply to join?', a: ['Yes. Turn on your application page, share the link and accept each applicant.'] },
-  { q: 'Can we move from another system?', a: [`Yes. Export a CSV from your current software and import it. ${BRAND.name} recognizes common column names.`] },
+  { q: 'Do we have to move our list first?', a: ['No. Create a task, share your join link and people add themselves.'] },
+  { q: 'Can we move from another system?', a: [`Yes. Upload a spreadsheet or an export, or paste a list. ${BRAND.name} recognizes common column names.`] },
   { q: 'Do members need an account?', a: ['No. Each person gets email from you and answers from any phone.'] },
   { q: 'Can we take our data with us?', a: ['Yes. Export your roster and tasks whenever you want.'] },
 ];

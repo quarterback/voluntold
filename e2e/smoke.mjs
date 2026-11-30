@@ -38,7 +38,7 @@ async function noSideScroll(p, where) {
   check(!wide, `no sideways scrolling on ${where}`);
 }
 
-// 1. Sign up one question at a time, land on Today with the setup guide, and add a second admin.
+// 1. Sign up one question at a time, land on Today with the setup guide, create the first task, and add a second admin.
 const email = `coord-${Date.now()}@example.com`;
 const guide = page.getByRole('complementary', { name: 'Setup guide' });
 await page.goto(`${BASE}/signup`);
@@ -56,20 +56,32 @@ const code = (await page.getByText(/Test mode code/).textContent()).match(/\d{6}
 await page.getByLabel('Verification code').fill(code);
 await shot('sign-up-verify');
 await page.getByRole('button', { name: 'Create organization' }).click();
-await guide.getByText('Add another admin').waitFor();
-console.log('ok - a new organization lands on Today with the setup guide at its first step');
+await guide.getByText('Create your first task').waitFor();
+console.log('ok - a new organization lands on Today with the setup guide at its first task');
 await shot('today-setup-guide');
 await noSideScroll(page, 'Today with the setup guide');
 const settings = page.url().replace(/\/today.*/, '/settings');
 
-await guide.getByRole('button', { name: 'Add admin' }).click();
+// The first task comes before anyone is added.
+await guide.getByRole('button', { name: 'New task' }).click();
+await page.getByLabel('Title').fill('Stuff envelopes');
+const soon = new Date(Date.now() + 6 * 86400000);
+soon.setHours(18, 0, 0, 0);
+const local = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+await page.getByLabel('Start', { exact: true }).fill(local(soon));
+await page.getByLabel('End', { exact: true }).fill(local(new Date(soon.getTime() + 3600000)));
+await page.getByRole('button', { name: 'Publish' }).click();
+await guide.getByText(/Add your volunteers/).waitFor();
+check(await guide.getByText(/join link turns on when we approve/).count() === 1, 'the guide says when the join link turns on');
+check(await guide.getByRole('button', { name: 'Copy join link' }).count() === 0, 'no join link before approval');
+console.log('ok - after the first task, the guide moves on to adding people');
+await shot('setup-guide-people');
+
+await page.goto(`${settings}/admins`);
 await page.getByLabel('Email', { exact: true }).fill(`second-${Date.now()}@example.com`);
 await page.getByRole('main').getByRole('button', { name: 'Add admin' }).click();
 await page.getByText(/second-.*@example.com/).waitFor();
 check((await page.getByRole('main').getByText('Admin', { exact: true }).count()) >= 2, 'second admin added');
-await guide.getByText(/Bring in your volunteers/).waitFor();
-console.log('ok - the guide moves on to bringing people in');
-await shot('setup-guide-people');
 
 await page.goto(settings);
 await page.getByRole('navigation', { name: 'Settings' }).waitFor();
@@ -112,6 +124,18 @@ await page.getByLabel('These people agreed to be contacted by us').check();
 await page.getByRole('button', { name: /^Import \d+ people$/ }).click();
 await page.getByText(/Added 3/).waitFor();
 console.log('ok - imported 3 from XML');
+
+// A pasted list goes through the same screens.
+await page.getByRole('button', { name: 'Import another file' }).click();
+await page.getByLabel('Names and emails').fill('Pat Lin <pat.lin@example.com>, Rui Costa <rui.costa@example.com>');
+await page.getByRole('button', { name: 'Use this list' }).click();
+await page.getByRole('heading', { name: 'Match columns' }).waitFor();
+check((await page.getByText('pat.lin@example.com').count()) > 0, 'pasted addresses are read');
+await page.getByRole('button', { name: 'Next' }).click();
+await page.getByLabel('These people agreed to be contacted by us').check();
+await page.getByRole('button', { name: /^Import \d+ people$/ }).click();
+await page.getByText(/Added 2/).waitFor();
+console.log('ok - imported 2 from a pasted list');
 
 // 3. A team, "Desk crew", with 4 people.
 await page.goto(`${settings}/teams`);
@@ -179,8 +203,10 @@ async function phoneSays(link, answer) {
   const p = await ctx.newPage();
   await p.goto(link);
   check(!p.url().includes('/v/'), 'token removed from the address bar');
-  await p.getByRole('button', { name: answer, exact: true }).waitFor();
-  return { ctx, p, answer: async () => { await p.getByRole('button', { name: answer, exact: true }).click(); } };
+  // The ask comes first on the page. Open work the person fits, such as the first task, has its own Accept below.
+  const button = p.getByRole('button', { name: answer, exact: true }).first();
+  await button.waitFor();
+  return { ctx, p, answer: async () => { await button.click(); } };
 }
 const one = await phoneSays(links[0], 'Accept');
 await one.answer();

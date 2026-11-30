@@ -134,7 +134,7 @@ function Main({ wide }: { wide: boolean }) {
       {!org.approved && !org.sample && !BROWSER_DEMO && <Alert severity="info" sx={{ borderRadius: 0 }}>Pending approval: email is off</Alert>}
       <Outlet />
       {/* Room to scroll the page clear of the setup guide's sheet on a phone. */}
-      {!wide && setup && <Box aria-hidden sx={{ height: 200 }} />}
+      {!wide && setup && <Box aria-hidden sx={{ height: 300 }} />}
     </Box>
   );
 }

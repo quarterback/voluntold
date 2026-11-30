@@ -303,3 +303,37 @@ export function personFromRow(cells: Record<string, string>, map: Record<string,
     phone: cleanPhone(firstValid(cells, columnsFor('phone'), (v) => digitCount(cleanPhone(v)) >= 7)),
   };
 }
+
+const EMAIL_IN_TEXT = /[^\s<>(),;:"']+@[^\s<>(),;:"']+\.[^\s<>(),;:"']+/;
+const PHONE_IN_TEXT = /\+?\d[\d\s().-]{6,}\d/;
+
+/**
+ * Turns pasted text into rows of name, email and phone. It reads the "To" line
+ * of an email ("Ana Ruiz <ana@example.com>, Ben Cho <ben@example.com>"), cells
+ * copied from a spreadsheet, and one person on each line.
+ */
+export function sheetFromPaste(text: string): Sheet {
+  const people: { Name: string; Email: string; Phone: string }[] = [];
+  let skippedAbove = 0;
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    // A line with several addresses holds several people.
+    const many = (line.match(new RegExp(EMAIL_IN_TEXT.source, 'g')) ?? []).length > 1;
+    for (const chunk of many ? line.split(/[;,\t]|\s{2,}/) : [line]) {
+      const email = chunk.match(EMAIL_IN_TEXT)?.[0] ?? '';
+      const rest = email ? chunk.replace(email, ' ') : chunk;
+      const phone = rest.match(PHONE_IN_TEXT)?.[0] ?? '';
+      const name = (phone ? rest.replace(phone, ' ') : rest).replace(/mailto:/gi, ' ').replace(/[<>()"';,\t|]+/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!email && !phone) {
+        if (!name) continue;
+        // The column names from a copied spreadsheet.
+        if (people.length === 0 && /\b(name|e-?mail|phone)\b/i.test(name)) { skippedAbove++; continue; }
+        // In a line of addresses, a piece with no address belongs to the next one.
+        if (many) continue;
+      }
+      people.push({ Name: name, Email: email.replace(/[.]+$/, ''), Phone: phone ? cleanPhone(phone) : '' });
+    }
+  }
+  const columns = ['Name', 'Email', ...(people.some((p) => p.Phone) ? ['Phone'] : [])];
+  return { columns, rows: people.map((p) => Object.fromEntries(columns.map((c) => [c, p[c as 'Name']]))), skippedAbove };
+}
